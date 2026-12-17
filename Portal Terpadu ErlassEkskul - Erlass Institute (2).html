@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ErlassEkskul Portal — Sistem Manajemen Jadwal, Penagihan, Rapor & Performa Instruktur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f6fa;
+            color: #1e293b;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-badge {
+            animation: pulseBadge 2s infinite;
+        }
+        @keyframes pulseBadge {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+            70% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- ===================================================================== -->
+    <!-- LEFT SIDEBAR NAVIGATION (CODING ERLASS / ERLASSEKSKUL)                -->
+    <!-- ===================================================================== -->
+    <aside id="sidebarMenu" class="w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 shrink-0 flex flex-col justify-between z-30">
+        <div>
+            <!-- Brand Logo -->
+            <div class="h-16 px-5 flex items-center justify-between border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-amber-500 flex items-center justify-center text-white font-extrabold text-xs shadow-sm">
+                        CE
+                    </div>
+                    <div class="leading-tight">
+                        <div class="font-extrabold text-base tracking-tight text-slate-900">
+                            Erlass<span class="text-blue-600">Ekskul</span>
+                        </div>
+                        <div class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Coding Erlass Portal</div>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav id="sidebarNavItems" class="hidden lg:block p-3 space-y-1 text-xs">
+                <div class="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Utama</div>
+                <button type="button" onclick="showToast('Menampilkan Ringkasan Dashboard Utama', 'info')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 text-slate-400"></i>
+                    <span>Dashboard</span>
+                </button>
+
+                <div class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Inisiasi & Kontrak</div>
+                <button type="button" onclick="showToast('Halaman Master Produk Ekskul', 'info')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+                    <i data-lucide="box" class="w-4 h-4 text-slate-400"></i>
+                    <span>Produk</span>
+                </button>
+                <button type="button" onclick="showToast('Halaman Data Salesman', 'info')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+                    <i data-lucide="briefcase" class="w-4 h-4 text-slate-400"></i>
+                    <span>Salesman</span>
+                </button>
+
+                <div class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Data Master</div>
+                <button type="button" onclick="showToast('Halaman Data Sekolah Mitra', 'info')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+                    <i data-lucide="building-2" class="w-4 h-4 text-slate-400"></i>
+                    <span>Sekolah</span>
+                </button>
+                <button type="button" onclick="showToast('Halaman Data Siswa Ekskul', 'info')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+                    <i data-lucide="users" class="w-4 h-4 text-slate-400"></i>
+                    <span>Siswa</span>
+                </button>
+                <button type="button" onclick="showToast('Halaman Distribusi Sekolah', 'info')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+                    <i data-lucide="pie-chart" class="w-4 h-4 text-slate-400"></i>
+                    <span>Distribusi Sekolah</span>
+                </button>
+
+                <div class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-blue-600">Modul Aktif Presentasi</div>
+
+                <!-- Menu 1: Jadwal Sesi & Laporan -->
+                <button type="button" id="nav-jadwal" onclick="switchPage('jadwal')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-blue-50 text-blue-700 font-bold transition">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="calendar-check-2" class="w-4 h-4 text-blue-600"></i>
+                        <span class="text-left">Jadwal Sesi & Laporan</span>
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-600 text-white font-bold">1</span>
+                </button>
+
+                <!-- Menu 2: Detail Rekap & Tagihan -->
+                <button type="button" id="nav-rekap" onclick="switchPage('rekap')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="receipt" class="w-4 h-4 text-slate-400"></i>
+                        <span class="text-left">Detail Rekap & Tagihan</span>
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">2</span>
+                </button>
+
+                <!-- Menu 3: Rapor & Sertifikat Digital -->
+                <button type="button" id="nav-rapor" onclick="switchPage('rapor')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="award" class="w-4 h-4 text-slate-400"></i>
+                        <span class="text-left">Rapor & Sertifikat</span>
+                    </span>
+                    <span id="sidebarRaporBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">3</span>
+                </button>
+
+                <!-- Menu 4 (BARU): Performa Instruktur -->
+                <button type="button" id="nav-performa" onclick="switchPage('performa')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+                    <span class="flex items-center gap-3">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4 text-indigo-500"></i>
+                        <span class="text-left">Performa Instruktur</span>
+                    </span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">★ 4.8</span>
+                </button>
+
+                <div class="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Aktivitas & Kehadiran</div>
+                <button type="button" onclick="showToast('Halaman Laporan Khusus Non-Jadwal', 'info')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+                    <i data-lucide="zap" class="w-4 h-4 text-slate-400"></i>
+                    <span>Laporan Khusus</span>
+                </button>
+                <button type="button" onclick="showToast('Halaman Kelola Absensi', 'info')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition">
+                    <i data-lucide="clipboard-check" class="w-4 h-4 text-slate-400"></i>
+                    <span>Kelola Absensi</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Bottom Info Box -->
+        <div class="hidden lg:block p-4 border-t border-slate-100">
+            <div class="p-3 rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 text-white text-xs space-y-1.5">
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-blue-300">Prototipe v3.0</span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                </div>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                    Gunakan switcher <strong>Admin / Akun Instruktur</strong> di atas untuk simulasi alur kerja lengkap.
+                </p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN CONTENT AREA                                                     -->
+    <!-- ===================================================================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+        <!-- TOP HEADER BAR -->
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+            <div class="px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+                <!-- Left: Page Breadcrumb & Title -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="min-w-0">
+                        <h1 id="headerPageTitle" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+                            Erlass Portal — Jadwal Sesi & Pengaturan Pengajar
+                        </h1>
+                        <p id="headerPageSubtitle" class="text-[11px] text-slate-500 truncate hidden sm:block">
+                            Kelola jadwal pertemuan, penggantian instruktur H-1, penilaian kinerja, dan jadwal ulang mandiri
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: WA Gateway Status, Role Switcher, Notif, User Profile -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <!-- WA Gateway Pill -->
+                    <div class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>WA Aktif (174457)</span>
+                    </div>
+
+                    <!-- ROLE SWITCHER: ADMIN vs INSTRUKTUR -->
+                    <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
+                        <button type="button" id="roleBtnAdmin" onclick="switchRole('admin')"
+                            class="px-2.5 sm:px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-white text-blue-700 shadow-2xs">
+                            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                            <span>Admin</span>
+                        </button>
+                        <button type="button" id="roleBtnInstructor" onclick="switchRole('instructor')"
+                            class="px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+                            <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>
+                            <span>Akun Instruktur</span>
+                        </button>
+                    </div>
+
+                    <!-- Notification Center Bell -->
+                    <div class="relative">
+                        <button type="button" id="bellBtn" onclick="toggleNotifDrawer()" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 relative transition">
+                            <i data-lucide="bell" class="w-4 h-4"></i>
+                            <span id="globalNotifCount" class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-rose-600 text-white text-[10px] font-extrabold rounded-full flex items-center justify-center">3</span>
+                        </button>
+
+                        <!-- Notification Popover -->
+                        <div id="notifDrawer" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 fade-in">
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                                <span class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="bell-ring" class="w-4 h-4 text-blue-600"></i>
+                                    Pusat Notifikasi Sistem
+                                </span>
+                                <button type="button" onclick="markAllNotifRead()" class="text-[11px] text-blue-600 hover:underline font-semibold">Tandai dibaca</button>
+                            </div>
+                            <div id="notifListContainer" class="py-2.5 space-y-2.5 max-h-72 overflow-y-auto text-xs">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Logged-In User Profile (Switchable Admin Name) -->
+                    <div class="relative">
+                        <button type="button" onclick="openAdminSwitcherModal()" class="flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition text-left" title="Klik untuk ganti nama Admin yang sedang login">
+                            <div id="userAvatarBadge" class="w-7 h-7 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center">N</div>
+                            <div class="hidden md:block leading-tight">
+                                <div id="activeUserName" class="text-xs font-bold text-slate-900">Novandi</div>
+                                <div id="activeUserRole" class="text-[10px] text-emerald-700 font-semibold">Tim CUD Produksi</div>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 hidden md:block"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Presentation Step Bar -->
+            <div class="bg-slate-50 border-t border-slate-200/80 px-4 sm:px-6 py-2 flex items-center justify-between gap-2 overflow-x-auto text-xs">
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Modul Presentasi:</span>
+                    <button type="button" id="tabTop-jadwal" onclick="switchPage('jadwal')"
+                        class="px-3 py-1.5 rounded-lg font-bold text-xs bg-blue-600 text-white shadow-2xs transition flex items-center gap-1.5">
+                        <span>1. Jadwal Sesi (Admin & Instruktur)</span>
+                    </button>
+                    <button type="button" id="tabTop-rekap" onclick="switchPage('rekap')"
+                        class="px-3 py-1.5 rounded-lg font-semibold text-xs bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition flex items-center gap-1.5">
+                        <span>2. Rekap Realisasi & Generate Tagihan</span>
+                    </button>
+                    <button type="button" id="tabTop-rapor" onclick="switchPage('rapor')"
+                        class="px-3 py-1.5 rounded-lg font-semibold text-xs bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition flex items-center gap-1.5">
+                        <span>3. Rapor & Notif Nilai/TTD</span>
+                    </button>
+                    <button type="button" id="tabTop-performa" onclick="switchPage('performa')"
+                        class="px-3 py-1.5 rounded-lg font-semibold text-xs bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition flex items-center gap-1.5">
+                        <span>4. Performa & Penilaian Instruktur</span>
+                    </button>
+                </div>
+                <div class="text-[11px] text-slate-500 hidden xl:flex items-center gap-1.5 shrink-0">
+                    <span>Mode Aktif:</span>
+                    <span id="modeIndicatorPill" class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold">Admin Produksi (Novandi)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 1: JADWAL SESI (DUAL MODE: ADMIN & AKUN INSTRUKTUR)              -->
+        <!-- ===================================================================== -->
+        <main id="page-jadwal" class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6 fade-in">
+
+            <!-- Role Context Banner -->
+            <div id="roleContextBanner" class="p-4 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-white border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3">
+                    <div id="roleContextIcon" class="p-2.5 rounded-xl bg-blue-600 text-white shrink-0">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-2">
+                            <span id="roleContextBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-100 text-blue-800">Tampilan Akun Admin</span>
+                            <span class="text-xs text-slate-500">Program: Ekskul Coding Scratch — Rombel 1</span>
+                        </div>
+                        <p id="roleContextDesc" class="text-xs sm:text-sm text-slate-700">
+                            Anda login sebagai <strong>Admin (Novandi)</strong>. Pantau izin H-1 instruktur, evaluasi performa kandidat, dan pilih instruktur pengganti dari daftar standby hari ini.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="simAdminIzinBtn" onclick="triggerH1LeaveSimulation()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+                        <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                        Simulasi Izin H-1 Instruktur
+                    </button>
+                    <button type="button" onclick="toggleRoleQuick()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition">
+                        Ganti ke Akun Instruktur
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- VIEW 1A: ADMIN VIEW (EDIT SESI, PENGGANTI & PERFORMA/PENILAIAN)   -->
+            <!-- ================================================================= -->
+            <div id="adminScheduleView" class="space-y-6">
+                <!-- Alert Banner Izin Terjadwal H-1 -->
+                <div id="adminIzinBanner" class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2.5 bg-amber-100 text-amber-700 rounded-xl shrink-0 pulse-badge">
+                            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-200 text-amber-900">Notifikasi Izin Terjadwal (H-1)</span>
+                                <span class="text-xs text-slate-500">Diajukan 15 jam sebelum sesi</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-800">
+                                Instruktur utama <strong>Muhamad Renal</strong> berhalangan hadir pada tanggal <strong>11-12-2026</strong> (Alasan: <em>Kontrol kesehatan keluarga</em>).
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="focusStandbyTab()" class="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shrink-0 transition flex items-center gap-1.5 self-end sm:self-center">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        Pilih Pengganti Standby
+                    </button>
+                </div>
+
+                <!-- Card Jadwal Sesi -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="text-base font-bold text-slate-900">Jadwal Sesi</h3>
+                        <span class="text-xs text-slate-500">Rombel 1 — SDN Jatirahayu V</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Sesi <span class="text-rose-500">*</span></label>
+                            <input type="date" id="adminDateInput" value="2026-12-11" onchange="renderAdminScheduleSection()"
+                                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Status Sesi</label>
+                            <div class="flex items-center gap-2.5 h-[42px]">
+                                <span id="adminSessionStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white">
+                                    <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Butuh Pengganti
+                                </span>
+                                <span id="adminSessionStatusNote" class="text-xs text-amber-700 font-medium">Menunggu instruktur pengganti</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Jam Mulai <span class="text-rose-500">*</span></label>
+                            <input type="time" id="adminStartTime" value="08:00" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Jam Selesai <span class="text-rose-500">*</span></label>
+                            <input type="time" id="adminEndTime" value="09:30" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-800">
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-3">
+                        <input type="checkbox" checked class="mt-1 w-4 h-4 text-blue-600 rounded">
+                        <div class="text-xs space-y-0.5">
+                            <div class="font-bold text-slate-800">📌 Kunci Jadwal Manual (Proteksi dari Sync Sesi)</div>
+                            <p class="text-slate-500">Jika aktif (atau jika tanggal/jam sesi diubah), sesi ini akan terkunci dan tidak akan pernah terhapus atau berubah kembali saat tombol <em>Sync Sesi</em> dijalankan di halaman program.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Tim Pengajar & Daftar Libur/Standby + Performa/Penilaian -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-base font-bold text-slate-900">Tim Pengajar & Pergantian Instruktur</h3>
+                            <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[11px] font-bold">
+                                Terintegrasi Rapor Performa & Penilaian
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">🟢 4 Standby</span>
+                            <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 font-semibold border border-rose-200">🔴 3 Libur / Izin</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Kolom Kiri: Pilihan Instruktur, Rapor Performa Mini & Penilaian -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Instruktur Utama</label>
+                                    <select id="adminInstructorSelect" onchange="onAdminSelectInstructor()"
+                                        class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-800 bg-white">
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Asisten (Opsional)</label>
+                                    <select id="adminAssistantSelect" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-800 bg-white">
+                                        <option value="">Tidak Ada Asisten</option>
+                                        <option value="Anissa Febrina Andreany">Anissa Febrina Andreany (Tersedia)</option>
+                                        <option value="Siti Aminah">Siti Aminah (Tersedia)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Otomatis Cek Konflik Jadwal -->
+                            <div id="adminConflictStatusBox" class="p-3.5 rounded-xl border flex items-start gap-3 bg-rose-50 border-rose-200 text-rose-800">
+                                <i id="adminConflictIcon" data-lucide="alert-octagon" class="w-5 h-5 text-rose-600 shrink-0 mt-0.5"></i>
+                                <div class="text-xs space-y-0.5">
+                                    <div id="adminConflictTitle" class="font-bold text-sm">Instruktur Utama Sedang Izin H-1</div>
+                                    <p id="adminConflictDesc">Muhamad Renal berhalangan hadir. Pilih instruktur dari daftar Standby di sebelah kanan.</p>
+                                </div>
+                            </div>
+
+                            <!-- FITUR BARU: RAPOR PERFORMA MINI & TOMBOL PENILAIAN LANGSUNG DI TIM PENGAJAR -->
+                            <div id="adminSelectedPerfCard" class="p-4 rounded-xl bg-gradient-to-br from-indigo-50/70 via-blue-50/40 to-white border border-indigo-200/90 space-y-3">
+                                <!-- Diisi dinamis oleh JS -->
+                            </div>
+
+                            <!-- Pengaman Scope Penggantian -->
+                            <div class="space-y-2">
+                                <label class="flex items-start gap-3 p-3 rounded-xl border-2 border-blue-600 bg-blue-50/30 cursor-pointer">
+                                    <input type="radio" name="adminScope" value="single" checked class="mt-0.5 text-blue-600">
+                                    <div class="text-xs">
+                                        <span class="font-bold text-slate-900">Ganti Hanya Sesi Ini (Pengganti Sementara / Insidental)</span>
+                                        <p class="text-slate-500 mt-0.5">Pertemuan berikutnya otomatis tetap menggunakan instruktur utama.</p>
+                                    </div>
+                                </label>
+                                <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/60 cursor-pointer">
+                                    <input type="radio" name="adminScope" value="all" class="mt-0.5 text-blue-600">
+                                    <div class="text-xs">
+                                        <span class="font-semibold text-slate-800">Terapkan ke seluruh sesi terjadwal dalam Rombel ini (Pertemuan 1 s/d 32)</span>
+                                        <p class="text-slate-500 mt-0.5">Gunakan hanya untuk pergantian instruktur tetap permanen.</p>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Catatan Honorarium Otomatis -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Penggantian (Untuk Rekap Fee/Honorarium)</label>
+                                <input type="text" id="adminSwapNoteInput" placeholder="Otomatis terisi saat memilih instruktur pengganti..."
+                                    class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-xs text-slate-700 bg-slate-50">
+                            </div>
+
+                            <div class="pt-1 flex justify-end">
+                                <button type="button" onclick="saveAdminSchedule()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-2">
+                                    <i data-lucide="save" class="w-4 h-4"></i>
+                                    Simpan Perubahan Jadwal Sesi
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Kanan: Panel Instruktur Libur & Standby Hari Ini (Dengan Skor Performa) -->
+                        <div id="adminAvailabilityPanel" class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h4 class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                                    <i data-lucide="clipboard-list" class="w-4 h-4 text-blue-600"></i>
+                                    Status & Performa Instruktur (11-12-2026)
+                                </h4>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-200/80 rounded-xl">
+                                <button type="button" id="btnTabLibur" onclick="switchAdminPanelTab('libur')"
+                                    class="py-1.5 px-2 rounded-lg text-xs font-bold bg-white text-rose-700 shadow-2xs transition">
+                                    🔴 Libur / Izin (3)
+                                </button>
+                                <button type="button" id="btnTabStandby" onclick="switchAdminPanelTab('standby')"
+                                    class="py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                                    🟢 Standby (4)
+                                </button>
+                            </div>
+
+                            <div id="listTabLibur" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
+                            <div id="listTabStandby" class="hidden space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- VIEW 1B: INSTRUCTOR VIEW (SESUAI FOTO 1 — UBAH JADWAL MANDIRI)    -->
+            <!-- ================================================================= -->
+            <div id="instructorScheduleView" class="hidden space-y-6 fade-in">
+
+                <!-- FITUR BARU: BURSA JADWAL KOSONG SEKOLAH LAIN (BUTUH PENGGANTI) -->
+                <div class="bg-gradient-to-br from-emerald-50/90 via-teal-50/50 to-white rounded-2xl border-2 border-emerald-200 p-5 sm:p-6 shadow-2xs space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-200/80 pb-3.5">
+                        <div class="flex items-start gap-3">
+                            <div class="p-2.5 rounded-xl bg-emerald-600 text-white shrink-0 shadow-2xs">
+                                <i data-lucide="hand-helping" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-base font-extrabold text-slate-900">Bursa Jadwal Kosong Sekolah Lain (Butuh Instruktur Pengganti)</h3>
+                                    <span id="openSlotsCountBadge" class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-extrabold">2 Slot Tersedia</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-0.5">
+                                    Ambil peluang mengajar tambahan di sekolah mitra lain yang instrukturnya sedang berhalangan hadir. Anda dapat langsung menghubungi <strong>PIC / Kepala Sekolah</strong> terkait.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Kartu Jadwal Kosong Sekolah Lain -->
+                    <div id="vacantSchoolSlotsList" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- HEADER JADWAL MENGAJAR SAYA -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="calendar-days" class="w-5 h-5 text-blue-600"></i>
+                            Jadwal Mengajar Saya — Fikhih Anantatur Syadat
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Anda dapat melakukan <strong>Jadwal Ulang / Libur Mandiri</strong> apabila menerima informasi perubahan jadwal langsung dari <strong>PIC Sekolah</strong> atau <strong>Kepala Sekolah</strong>.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 font-bold border border-indigo-200">
+                            Asisten: Anissa Febrina Andreany
+                        </span>
+                    </div>
+                </div>
+
+                <!-- List Pertemuan 14 - 19 (Mirip Foto 1) + Sesi Pengganti yang Diambil -->
+                <div id="instructorSessionsList" class="space-y-3">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 2: DETAIL REKAP REALISASI & GENERATE PENAGIHAN OTOMATIS (FOTO 2)  -->
+        <!-- ===================================================================== -->
+        <main id="page-rekap" class="hidden flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6 fade-in">
+
+            <!-- Top Action Header (Mirip Foto 2) -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="switchPage('jadwal')" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Kembali
+                    </button>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="text-lg font-extrabold text-slate-900">Detail Rekap Realisasi</h2>
+                            <span class="px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700 text-xs font-semibold">Draft Berkas (Menunggu Konfirmasi PIC)</span>
+                        </div>
+                        <div class="text-xs text-blue-600 font-semibold mt-0.5">Rekap/Prodk-EPI/202611/20223634/002</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="showToast('Membuka Portal Rekap Pertemuan Publik...', 'info')" class="px-3.5 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-300 text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Portal Rekap Pertemuan
+                    </button>
+                    <button type="button" onclick="showToast('Mengunduh Berkas Draft PDF Konfirmasi PIC...', 'success')" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Unduh Berkas Draft (Konfirmasi PIC)
+                    </button>
+                    <span class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-900 text-xs font-extrabold">
+                        Menunggu Admin Produksi
+                    </span>
+                </div>
+            </div>
+
+            <!-- Main 2-Column Grid (Mirip Foto 2) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Left 7 Cols: Identitas Tagihan & Data Kehadiran -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Identitas Tagihan Sekolah -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-4">
+                        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                            <i data-lucide="building" class="w-4 h-4 text-blue-600"></i>
+                            Identitas Tagihan Sekolah
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                            <div>
+                                <span class="text-slate-400 block">Sekolah</span>
+                                <strong class="text-sm text-slate-900">SD PAMARDI YUWANA BHAKTI</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Kode Sekolah (Kodian)</span>
+                                <strong class="text-sm text-rose-600 font-mono">20223634</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Program / Ekskul</span>
+                                <strong class="text-sm text-blue-600">Ekskul Coding Scratch</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Total Rombel</span>
+                                <span class="inline-block mt-0.5 px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 font-bold border border-blue-200">2 Rombel</span>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Tahun Ajaran</span>
+                                <strong class="text-sm text-slate-800">2026/2027</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Periode Tagihan</span>
+                                <strong class="text-sm text-slate-900">Rekap Bulan ke 4 (November)</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Skema Tagihan</span>
+                                <span class="inline-block mt-0.5 px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">Per 4 Pertemuan</span>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Rentang Sesi</span>
+                                <strong class="text-sm text-slate-900">Pertemuan 13 - 16</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Kehadiran Sesi Pembelajaran — Rombel 1 -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Data Kehadiran Sesi Pembelajaran — Rombel 1</h3>
+                                <p class="text-[11px] text-slate-500">Realisasi sesi terlaksana sesuai laporan mengajar instruktur</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+                                13 Siswa Tertagih
+                            </span>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-400 uppercase text-[10px]">
+                                        <th class="py-2.5 px-2">Sesi</th>
+                                        <th class="py-2.5 px-2">Tanggal Realisasi</th>
+                                        <th class="py-2.5 px-2">Instruktur & Pokok Bahasan</th>
+                                        <th class="py-2.5 px-2">Siswa Hadir</th>
+                                        <th class="py-2.5 px-2">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr>
+                                        <td class="py-3 px-2"><span class="px-2 py-0.5 rounded bg-slate-100 font-bold text-slate-700">Sesi 13</span></td>
+                                        <td class="py-3 px-2 font-medium text-slate-800">05 November 2026</td>
+                                        <td class="py-3 px-2">
+                                            <div class="font-bold text-slate-900">Kamaludin Azhari</div>
+                                            <div class="text-[11px] text-slate-500">Materi pembelajaran modul</div>
+                                        </td>
+                                        <td class="py-3 px-2"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">13 orang</span></td>
+                                        <td class="py-3 px-2"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">Selesai</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-2"><span class="px-2 py-0.5 rounded bg-slate-100 font-bold text-slate-700">Sesi 14</span></td>
+                                        <td class="py-3 px-2 font-medium text-slate-800">12 November 2026</td>
+                                        <td class="py-3 px-2">
+                                            <div class="font-bold text-slate-900">Kamaludin Azhari</div>
+                                            <div class="text-[11px] text-slate-500">Materi pembelajaran modul</div>
+                                        </td>
+                                        <td class="py-3 px-2"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">13 orang</span></td>
+                                        <td class="py-3 px-2"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">Selesai</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-2"><span class="px-2 py-0.5 rounded bg-slate-100 font-bold text-slate-700">Sesi 15</span></td>
+                                        <td class="py-3 px-2 font-medium text-slate-800">19 November 2026</td>
+                                        <td class="py-3 px-2">
+                                            <div class="font-bold text-slate-900">Kamaludin Azhari</div>
+                                            <div class="text-[11px] text-slate-500">Materi pembelajaran modul</div>
+                                        </td>
+                                        <td class="py-3 px-2"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">13 orang</span></td>
+                                        <td class="py-3 px-2"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">Selesai</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-2"><span class="px-2 py-0.5 rounded bg-slate-100 font-bold text-slate-700">Sesi 16</span></td>
+                                        <td class="py-3 px-2 font-medium text-slate-800">26 November 2026</td>
+                                        <td class="py-3 px-2">
+                                            <div class="font-bold text-slate-900">Kamaludin Azhari</div>
+                                            <div class="text-[11px] text-slate-500">Materi pembelajaran modul</div>
+                                        </td>
+                                        <td class="py-3 px-2"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">13 orang</span></td>
+                                        <td class="py-3 px-2"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">Selesai</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: Alur Otorisasi, Gate 1, Data PIC & GENERATOR PENAGIHAN OTOMATIS -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Alur Otorisasi -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3">
+                        <h3 class="text-sm font-bold text-slate-900">Alur Otorisasi Rekap Realisasi</h3>
+                        <div class="space-y-2.5 text-xs">
+                            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-slate-900">1. Draft Rekap Terbit (Sistem)</div>
+                                    <div class="text-[11px] text-slate-500">Oleh Adinda Wardania • 27/11/2026 08:43</div>
+                                </div>
+                                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px]">Selesai</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-300 flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-slate-900">2. GATE 1: Verifikasi Admin Produksi</div>
+                                    <div class="text-[11px] text-amber-800">Menunggu verifikasi presensi & bukti chat PIC</div>
+                                </div>
+                                <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-900 font-bold text-[10px]">Menunggu</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GATE 1 & DATA PIC SEKOLAH + FITUR BARU GENERATE PENAGIHAN -->
+                    <div class="bg-white rounded-2xl border-2 border-blue-200 p-5 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-extrabold text-blue-800 flex items-center gap-1.5">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                GATE 1: Verifikasi Admin Produksi
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold">Verifikasi Operasional</span>
+                        </div>
+
+                        <!-- Staf Pemeriksa Dinamis sesuai Admin yang Login -->
+                        <div class="p-3 rounded-xl bg-cyan-50 border border-cyan-200 flex items-center justify-between text-xs">
+                            <span class="text-cyan-900 font-medium">Staf Pemeriksa (Otomatis): <strong id="rekapActiveAdminLabel" class="font-extrabold">Novandi</strong></span>
+                            <button type="button" onclick="openAdminSwitcherModal()" class="px-2 py-0.5 rounded bg-cyan-600 hover:bg-cyan-700 text-white text-[10px] font-bold transition">
+                                Ganti Admin
+                            </button>
+                        </div>
+
+                        <!-- Data PIC Sekolah Card -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-blue-900 flex items-center gap-1.5">
+                                    <i data-lucide="contact" class="w-4 h-4 text-blue-600"></i>
+                                    Data PIC Sekolah (Terkunci dari Program)
+                                </span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-slate-200 text-slate-600 font-semibold">Read-Only</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 text-xs">
+                                <div>
+                                    <span class="text-[11px] text-slate-400 block">Nama PIC Program</span>
+                                    <strong class="text-sm text-slate-900">Ibu Ida</strong>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] text-slate-400 block">Jabatan / Peran</span>
+                                    <strong class="text-slate-800">Penanggung Jawab Ekstrakurikuler</strong>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                                <div class="text-xs font-semibold text-emerald-700 flex items-center gap-1.5">
+                                    <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                                    <span>Kontak WA: 0881080630534</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="openBillingGeneratorModal('pic')"
+                                        class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+                                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                        Generate Penagihan Otomatis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Generate Selector Box -->
+                        <div class="p-4 rounded-xl bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-200 space-y-3">
+                            <div class="flex items-start gap-2.5">
+                                <div class="p-2 rounded-lg bg-indigo-600 text-white shrink-0">
+                                    <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                                </div>
+                                <div class="text-xs space-y-0.5">
+                                    <div class="font-bold text-indigo-950">Generator Template Penagihan & Konfirmasi Rekap</div>
+                                    <p class="text-indigo-800/80 leading-relaxed">
+                                        Otomatis menyusun pesan tagihan lengkap beserta rincian sesi, jumlah siswa tertagih, nominal tagihan, dan tanda tangan digital admin (<strong class="adminNameInline">Novandi</strong>).
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <button type="button" onclick="openBillingGeneratorModal('pic')" class="py-2 px-3 rounded-xl bg-white hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                    <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                                    Template ke PIC (Ibu Ida)
+                                </button>
+                                <button type="button" onclick="openBillingGeneratorModal('kepsek')" class="py-2 px-3 rounded-xl bg-white hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                                    Template ke Kepala Sekolah
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 3: RAPOR & SERTIFIKAT DIGITAL — NOTIF NILAI & TTD (FOTO 3)       -->
+        <!-- ===================================================================== -->
+        <main id="page-rapor" class="hidden flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-5 fade-in">
+
+            <!-- Header & Simulation Bar -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="award" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Rapor & Sertifikat Digital</h2>
+                                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">12 Rombel</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">Min. Kehadiran 75%</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                Dilengkapi tanda pemberitahuan real-time apabila instruktur telah menginput <strong>Nilai Rapor</strong> dan <strong>Tanda Tangan Digital (TTD)</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Simulation Button for Presentation -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="simulateInstructorSignRapor()"
+                            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2">
+                            <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                            Simulasi Instruktur Input Nilai & TTD Digital
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter & Search Bar (Mirip Foto 3) -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t border-slate-100">
+                    <div class="md:col-span-5">
+                        <select id="raporSchoolFilter" onchange="renderRaporTable()" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-700 font-medium">
+                            <option value="all">Semua Sekolah (Tampilkan Semua Rombel)</option>
+                            <option value="MIS AL HUSNA">MIS AL HUSNA</option>
+                            <option value="MIS MAZROATUL ULUM">MIS MAZROATUL ULUM</option>
+                            <option value="SDIT BAITURRAHMAN CITRA">SDIT BAITURRAHMAN CITRA</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-5 relative">
+                        <input type="text" id="raporSearchInput" onkeyup="renderRaporTable()" placeholder="Cari nama sekolah atau instruktur..."
+                            class="w-full pl-9 pr-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-800">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="button" onclick="renderRaporTable()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i data-lucide="filter" class="w-3.5 h-3.5"></i> Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rapor Rombel Table -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px]">
+                            <tr>
+                                <th class="py-3.5 px-4">Sekolah & Rombel</th>
+                                <th class="py-3.5 px-4">Status Nilai & TTD Digital Instruktur</th>
+                                <th class="py-3.5 px-3 text-center">Peserta</th>
+                                <th class="py-3.5 px-3 text-center">Dokumen</th>
+                                <th class="py-3.5 px-4 text-right">Preview & Unduh Rombel</th>
+                            </tr>
+                        </thead>
+                        <tbody id="raporTableBody" class="divide-y divide-slate-100">
+                            <!-- Rendered dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 4: MENU PERFORMA & PENILAIAN INSTRUKTUR (BARU SESUAI REQUEST)    -->
+        <!-- ===================================================================== -->
+        <main id="page-performa" class="hidden flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6 fade-in">
+            <!-- Header & Action -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Performa & Penilaian Instruktur</h2>
+                        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Semester Ganjil 2026/2027</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Rekap kedisiplinan mengajar (berapa kali mengajar, telat laporan, telat hadir) serta evaluasi penilaian resmi dari Admin.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="openEvaluationModal('fikhih')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+                        <i data-lucide="star" class="w-4 h-4 text-amber-300"></i>
+                        Beri / Update Penilaian Instruktur
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Summary Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
+                    <div class="text-xs text-slate-500 font-medium flex items-center justify-between">
+                        <span>Rata-rata Kedisiplinan</span>
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                    </div>
+                    <div id="kpiAvgDiscipline" class="text-2xl font-extrabold text-slate-900">95.8%</div>
+                    <div class="text-[11px] text-emerald-600 font-semibold">▲ Sangat Baik (Target ≥ 90%)</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
+                    <div class="text-xs text-slate-500 font-medium flex items-center justify-between">
+                        <span>Total Sesi Terlaksana</span>
+                        <i data-lucide="book-open-check" class="w-4 h-4 text-blue-600"></i>
+                    </div>
+                    <div id="kpiTotalSessions" class="text-2xl font-extrabold text-slate-900">367 Sesi</div>
+                    <div class="text-[11px] text-slate-500">Dari seluruh instruktur aktif</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
+                    <div class="text-xs text-slate-500 font-medium flex items-center justify-between">
+                        <span>Total Telat Laporan</span>
+                        <i data-lucide="file-warning" class="w-4 h-4 text-amber-500"></i>
+                    </div>
+                    <div id="kpiTotalLateReports" class="text-2xl font-extrabold text-amber-600">10 Kali</div>
+                    <div class="text-[11px] text-slate-500">Batas kirim laporan maksimal H+1</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-1">
+                    <div class="text-xs text-slate-500 font-medium flex items-center justify-between">
+                        <span>Total Telat Hadir</span>
+                        <i data-lucide="clock-alert" class="w-4 h-4 text-rose-500"></i>
+                    </div>
+                    <div id="kpiTotalLateAttendance" class="text-2xl font-extrabold text-rose-600">6 Kali</div>
+                    <div class="text-[11px] text-slate-500">Toleransi keterlambatan 10 menit</div>
+                </div>
+            </div>
+
+            <!-- Tabel & Kartu Detail Performa Instruktur -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">Daftar Metrik & Skor Evaluasi Instruktur</h3>
+                    <div class="relative w-full sm:w-72">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                        <input type="text" id="perfSearchInput" onkeyup="renderPerformancePage()" placeholder="Cari nama instruktur..."
+                            class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-50 text-slate-500 font-bold uppercase text-[10px] border-b border-slate-200">
+                            <tr>
+                                <th class="py-3.5 px-5">Nama Instruktur & Catatan Evaluasi</th>
+                                <th class="py-3.5 px-4 text-center">Berapa Kali Mengajar</th>
+                                <th class="py-3.5 px-4 text-center">Telat Laporan</th>
+                                <th class="py-3.5 px-4 text-center">Telat Hadir</th>
+                                <th class="py-3.5 px-4 text-center">Rating Penilaian Admin</th>
+                                <th class="py-3.5 px-5 text-right">Aksi Penilaian</th>
+                            </tr>
+                        </thead>
+                        <tbody id="performanceTableBody" class="divide-y divide-slate-100">
+                            <!-- Diisi dinamis oleh JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 1: UBAH JADWAL MANDIRI OLEH INSTRUKTUR (INFO PIC / KEPALA SEKOLAH)  -->
+    <!-- ========================================================================= -->
+    <div id="instructorRescheduleModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="px-6 py-4 bg-blue-600 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="calendar-cog" class="w-5 h-5"></i>
+                    <h3 class="font-bold text-sm sm:text-base">Pengajuan Jadwal Ulang / Libur Mandiri</h3>
+                </div>
+                <button type="button" onclick="closeInstructorModal()" class="text-white/80 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitInstructorReschedule(event)" class="p-6 space-y-4 text-xs">
+                <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900">
+                    Mengubah jadwal untuk: <strong id="modalInstSessionTitle">Pertemuan 15 (15/01/2027 • 11:20 - 12:50)</strong>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1.5">Sumber Informasi Perubahan Jadwal <span class="text-rose-500">*</span></label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="flex items-center gap-2 p-3 rounded-xl border-2 border-blue-600 bg-blue-50/40 cursor-pointer">
+                            <input type="radio" name="infoSource" value="PIC Sekolah" checked class="text-blue-600">
+                            <span class="font-bold text-slate-800">Info dari PIC Sekolah</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 hover:border-blue-300 cursor-pointer">
+                            <input type="radio" name="infoSource" value="Kepala Sekolah" class="text-blue-600">
+                            <span class="font-bold text-slate-800">Info Kepala Sekolah</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Jenis Perubahan</label>
+                    <select id="instChangeType" onchange="toggleNewScheduleFields()" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl font-medium text-slate-800">
+                        <option value="reschedule">Jadwal Ulang (Pindah Tanggal / Jam Pengganti)</option>
+                        <option value="libur">Liburkan Sesi (Tanggal Pengganti Menyusul)</option>
+                    </select>
+                </div>
+
+                <div id="newScheduleDateTimeFields" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Tanggal Baru</label>
+                        <input type="date" id="instNewDate" value="2027-01-16" required class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Jam Mulai</label>
+                        <input type="time" id="instNewStart" value="10:00" required class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">Jam Selesai</label>
+                        <input type="time" id="instNewEnd" value="11:30" required class="w-full px-3 py-2 border border-slate-300 rounded-xl">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Keterangan / Alasan dari Sekolah <span class="text-rose-500">*</span></label>
+                    <textarea id="instRescheduleReason" rows="2" required placeholder="Contoh: Diinfokan oleh Ibu Ida (PIC) bahwa hari Jumat sekolah ada kegiatan Maulid Nabi..."
+                        class="w-full px-3.5 py-2 border border-slate-300 rounded-xl">Diinfokan langsung oleh PIC Sekolah bahwa pada jam tersebut ada kegiatan rapat dewan guru, digeser ke hari Sabtu.</textarea>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2 border-t border-slate-100">
+                    <button type="button" onclick="closeInstructorModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-xs">
+                        Simpan & Terapkan Jadwal Baru
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 2: GENERATOR OTOMATIS PESAN PENAGIHAN KE PIC / KEPALA SEKOLAH      -->
+    <!-- ========================================================================= -->
+    <div id="billingGeneratorModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="px-6 py-4 bg-gradient-to-r from-blue-600 to-indigo-700 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+                    <div>
+                        <h3 class="font-bold text-sm sm:text-base">Generate Otomatis Pesan Penagihan & Konfirmasi Rekap</h3>
+                        <p class="text-[11px] text-blue-100">Template otomatis menyesuaikan data sesi & Admin pengklik (<strong id="modalAdminSenderName">Novandi</strong>)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeBillingModal()" class="text-white/80 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 mb-1">Tujuan Penerima Pesan</label>
+                        <select id="billingRecipientType" onchange="regenerateBillingTemplate()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-bold text-slate-800">
+                            <option value="pic">PIC Ekstrakurikuler — Ibu Ida (0881080630534)</option>
+                            <option value="kepsek">Kepala Sekolah — SD Pamardi Yuwana Bhakti</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 mb-1">Admin Pengirim (Otomatis dari Akun Klik)</label>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="billingSenderInput" readonly value="Novandi (Tim CUD Produksi)"
+                                class="w-full px-3 py-2 bg-blue-50 border border-blue-200 rounded-lg font-bold text-blue-900">
+                            <button type="button" onclick="openAdminSwitcherModal()" class="px-2.5 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-semibold shrink-0">
+                                Ubah
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="font-bold text-slate-700">Hasil Generate Template Pesan WhatsApp / Email:</label>
+                        <span class="text-[11px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">✔ Data Rekap Sinkron</span>
+                    </div>
+                    <textarea id="generatedBillingTextarea" rows="11"
+                        class="w-full p-3.5 border border-slate-300 rounded-xl font-mono text-xs text-slate-800 leading-relaxed bg-slate-50/60 focus:bg-white focus:outline-none focus:border-blue-500"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                    <span class="text-[11px] text-slate-500">Anda masih dapat mengedit teks di atas sebelum mengirim.</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="copyBillingText()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-bold flex items-center gap-1.5 transition">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            Salin Template
+                        </button>
+                        <button type="button" onclick="sendBillingViaWA()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm flex items-center gap-1.5 transition">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Kirim via WhatsApp PIC
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 3: PREVIEW RAPOR & STATUS NILAI / TTD DIGITAL INSTRUKTUR            -->
+    <!-- ========================================================================= -->
+    <div id="raporDetailModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+                    <i data-lucide="file-badge" class="w-5 h-5 text-emerald-400"></i>
+                    Status Kelengkapan Nilai & Tanda Tangan Digital
+                </h3>
+                <button type="button" onclick="closeRaporModal()" class="text-white/70 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="raporModalBody" class="p-6 space-y-4 text-xs">
+                <!-- Populated via JS -->
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+                <button type="button" onclick="closeRaporModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 4: GANTI AKUN ADMIN YANG SEDANG LOGIN (SIMULASI NAMA ADMIN)         -->
+    <!-- ========================================================================= -->
+    <div id="adminSwitcherModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-bold text-sm text-slate-900">Pilih Akun Admin yang Mengklik Generate</h3>
+                <button type="button" onclick="closeAdminSwitcherModal()" class="text-slate-400 hover:text-slate-700">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-3 text-xs">
+                <p class="text-slate-500">Template pesan penagihan otomatis menggunakan nama dan jabatan admin yang sedang aktif mengklik tombol generate:</p>
+                <div class="space-y-2">
+                    <button type="button" onclick="setActiveAdmin('Novandi', 'Tim CUD Produksi')" class="w-full p-3 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 text-left flex items-center justify-between transition">
+                        <div>
+                            <div class="font-bold text-slate-900">Novandi</div>
+                            <div class="text-[11px] text-slate-500">Tim CUD Produksi</div>
+                        </div>
+                        <span class="text-blue-600 font-bold">Pilih</span>
+                    </button>
+                    <button type="button" onclick="setActiveAdmin('Adinda Wardania', 'Admin Keuangan & Billing')" class="w-full p-3 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 text-left flex items-center justify-between transition">
+                        <div>
+                            <div class="font-bold text-slate-900">Adinda Wardania</div>
+                            <div class="text-[11px] text-slate-500">Admin Keuangan & Billing</div>
+                        </div>
+                        <span class="text-blue-600 font-bold">Pilih</span>
+                    </button>
+                    <button type="button" onclick="setActiveAdmin('Rizky Ramadhan', 'Koordinator Operasional Ekskul')" class="w-full p-3 rounded-xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/50 text-left flex items-center justify-between transition">
+                        <div>
+                            <div class="font-bold text-slate-900">Rizky Ramadhan</div>
+                            <div class="text-[11px] text-slate-500">Koordinator Operasional Ekskul</div>
+                        </div>
+                        <span class="text-blue-600 font-bold">Pilih</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 5: INPUT PENILAIAN & EVALUASI INSTRUKTUR (FITUR BARU)               -->
+    <!-- ========================================================================= -->
+    <div id="evaluationModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="px-6 py-4 bg-gradient-to-r from-indigo-600 to-blue-700 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="award" class="w-5 h-5 text-amber-300"></i>
+                    <div>
+                        <h3 class="font-bold text-sm sm:text-base">Form Penilaian & Evaluasi Instruktur</h3>
+                        <p class="text-[11px] text-indigo-100">Admin Penilai: <span id="evalAdminAuthor">Novandi</span></p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeEvaluationModal()" class="text-white/80 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitInstructorEvaluation(event)" class="p-6 space-y-4 text-xs max-h-[85vh] overflow-y-auto">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Pilih Instruktur yang Dinilai</label>
+                    <select id="evalInstructorSelect" onchange="onEvalInstructorChange()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-800">
+                    </select>
+                </div>
+
+                <!-- Ringkasan Statistik Otomatis Instruktur -->
+                <div id="evalStatsPreview" class="grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                    <!-- Diisi dinamis oleh JS -->
+                </div>
+
+                <!-- Rating Bintang Interaktif -->
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1.5">Skor Penilaian Admin (1 - 5 Bintang)</label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div id="starRatingButtons" class="flex items-center gap-1.5">
+                            <button type="button" onclick="setStarRating(1)" class="star-btn p-2 rounded-xl border border-slate-200 hover:bg-amber-50 text-amber-400 transition" data-val="1">★</button>
+                            <button type="button" onclick="setStarRating(2)" class="star-btn p-2 rounded-xl border border-slate-200 hover:bg-amber-50 text-amber-400 transition" data-val="2">★</button>
+                            <button type="button" onclick="setStarRating(3)" class="star-btn p-2 rounded-xl border border-slate-200 hover:bg-amber-50 text-amber-400 transition" data-val="3">★</button>
+                            <button type="button" onclick="setStarRating(4)" class="star-btn p-2 rounded-xl border border-slate-200 hover:bg-amber-50 text-amber-400 transition" data-val="4">★</button>
+                            <button type="button" onclick="setStarRating(5)" class="star-btn p-2 rounded-xl border border-slate-200 hover:bg-amber-50 text-amber-400 transition" data-val="5">★</button>
+                        </div>
+                        <span id="selectedRatingLabel" class="font-extrabold text-xs sm:text-sm text-indigo-700">5.0 / 5.0 (Sangat Baik)</span>
+                    </div>
+                </div>
+
+                <!-- Checklist Indikator Penilaian -->
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1.5">Checklist Indikator Penilaian</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer">
+                            <input type="checkbox" checked class="eval-check rounded text-indigo-600" value="Ketepatan Waktu Hadir">
+                            <span class="font-medium text-slate-700">Ketepatan Waktu Hadir</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer">
+                            <input type="checkbox" checked class="eval-check rounded text-indigo-600" value="Ketepatan Kirim Laporan BAP">
+                            <span class="font-medium text-slate-700">Ketepatan Kirim Laporan BAP</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer">
+                            <input type="checkbox" checked class="eval-check rounded text-indigo-600" value="Komunikasi dengan PIC Sekolah">
+                            <span class="font-medium text-slate-700">Komunikasi dengan PIC Sekolah</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 cursor-pointer">
+                            <input type="checkbox" checked class="eval-check rounded text-indigo-600" value="Penguasaan Materi">
+                            <span class="font-medium text-slate-700">Penguasaan Materi</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">Catatan Evaluasi Admin <span class="text-rose-500">*</span></label>
+                    <textarea id="evalNotesInput" rows="3" required placeholder="Tuliskan catatan apresiasi atau poin perbaikan untuk instruktur..."
+                        class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-xs">Selalu hadir tepat waktu sebelum bel masuk ekskul dan laporan BAP dikirim di hari yang sama.</textarea>
+                </div>
+
+                <!-- Riwayat Evaluasi Singkat -->
+                <div class="space-y-1.5">
+                    <span class="font-bold text-slate-600 block">Riwayat Penilaian Terakhir:</span>
+                    <div id="evalHistoryBox" class="max-h-28 overflow-y-auto space-y-1.5 pr-1"></div>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2 border-t border-slate-100">
+                    <button type="button" onclick="closeEvaluationModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-xs flex items-center gap-1.5">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        Simpan Penilaian
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL 6: KONFIRMASI AMBIL JADWAL PENGGANTI & HUBUNGI PIC / KEPSEK         -->
+    <!-- ========================================================================= -->
+    <div id="claimSubstituteModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="px-6 py-4 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="user-check" class="w-5 h-5 text-emerald-200"></i>
+                    <div>
+                        <h3 id="claimModalHeaderTitle" class="font-bold text-sm sm:text-base">Konfirmasi Kesediaan Instruktur Pengganti</h3>
+                        <p class="text-[11px] text-emerald-100">Instruktur Pengganti: <strong>Fikhih Anantatur Syadat</strong></p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeClaimSubstituteModal()" class="text-white/80 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="claimModalBody" class="p-6 space-y-4 text-xs max-h-[85vh] overflow-y-auto">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ========================================================================= -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                              -->
+    <!-- ========================================================================= -->
+    <script>
+        // --- GLOBAL STATE ---
+        const appState = {
+            currentPage: 'jadwal',
+            currentRole: 'admin', // 'admin' or 'instructor'
+            adminName: 'Novandi',
+            adminDivision: 'Tim CUD Produksi',
+            instructorAccountName: 'Fikhih Anantatur Syadat',
+            adminSelectedInstructor: 'renal',
+            activeModalSessionId: null,
+            notifications: [
+                {
+                    id: 1,
+                    type: 'warning',
+                    title: 'Izin Terjadwal H-1 (Muhamad Renal)',
+                    desc: 'Berhalangan hadir pada 11-12-2026 (08:00 - 09:30) di SDN Jatirahayu V.',
+                    time: '15 jam lalu',
+                    targetPage: 'jadwal'
+                },
+                {
+                    id: 2,
+                    type: 'success',
+                    title: 'Nilai & TTD Digital Rapor Masuk',
+                    desc: 'Ilah Wasilah menyelesaikan input nilai & TTD digital untuk MIS AL HUSNA (Rombel 1 & 4).',
+                    time: '12 menit lalu',
+                    targetPage: 'rapor'
+                },
+                {
+                    id: 3,
+                    type: 'info',
+                    title: 'Draft Rekap Siap Ditagihkan',
+                    desc: 'SD Pamardi Yuwana Bhakti (Pertemuan 13-16) menunggu pengiriman pesan penagihan ke Ibu Ida.',
+                    time: '1 jam lalu',
+                    targetPage: 'rekap'
+                }
+            ]
+        };
+
+        // Data Instruktur Lengkap dengan Metrik Mengajar, Telat Laporan, Telat Hadir & Penilaian
+        const adminInstructorsData = [
+            {
+                id: 'fikhih',
+                name: 'Fikhih Anantatur Syadat',
+                specialty: 'Coding Scratch & Robotik',
+                status: 'conflict',
+                conflictDetail: 'Mengajar di SDIT Baiturrahman Citra (08:00 - 09:30)',
+                totalTeaching: 48,
+                targetSessions: 50,
+                lateReports: 1,
+                lateAttendance: 0,
+                rating: 4.9,
+                disciplineRate: 98,
+                reviews: [
+                    { by: 'Novandi', date: '12 Des 2026', rating: 5, indicators: ['Ketepatan Waktu Hadir', 'Komunikasi dengan PIC Sekolah'], comment: 'Sangat disiplin hadir 15 menit sebelum sesi dan aktif berkoordinasi dengan PIC sekolah.' }
+                ]
+            },
+            {
+                id: 'dimas',
+                name: 'Dimas Pratama, S.Kom',
+                specialty: 'Coding Scratch & Python',
+                status: 'free',
+                distance: '2.1 km',
+                note: 'Standby s/d 11:00 WIB',
+                totalTeaching: 42,
+                targetSessions: 42,
+                lateReports: 0,
+                lateAttendance: 1,
+                rating: 4.9,
+                disciplineRate: 98,
+                reviews: [
+                    { by: 'Novandi', date: '10 Des 2026', rating: 5, indicators: ['Penguasaan Materi', 'Ketepatan Kirim Laporan BAP'], comment: 'Sangat responsif saat diminta menjadi instruktur pengganti dan laporan selalu tepat waktu.' }
+                ]
+            },
+            {
+                id: 'rina',
+                name: 'Rina Wulandari',
+                specialty: 'Coding Scratch & Canva',
+                status: 'free',
+                distance: '3.4 km',
+                note: 'Kosong di sesi pagi',
+                totalTeaching: 38,
+                targetSessions: 40,
+                lateReports: 1,
+                lateAttendance: 0,
+                rating: 4.8,
+                disciplineRate: 97,
+                reviews: [
+                    { by: 'Adinda Wardania', date: '04 Des 2026', rating: 5, indicators: ['Komunikasi dengan PIC Sekolah', 'Ketepatan Waktu Hadir'], comment: 'PIC sekolah sangat puas dengan cara mengajar dan komunikasi Ibu Rina.' }
+                ]
+            },
+            {
+                id: 'fajar',
+                name: 'Fajar Nugroho',
+                specialty: 'Robotik & Scratch',
+                status: 'free',
+                distance: '4.5 km',
+                note: 'Tersedia area Bekasi',
+                totalTeaching: 35,
+                targetSessions: 38,
+                lateReports: 2,
+                lateAttendance: 1,
+                rating: 4.5,
+                disciplineRate: 92,
+                reviews: [
+                    { by: 'Novandi', date: '28 Nov 2026', rating: 4, indicators: ['Penguasaan Materi'], comment: 'Pengajaran bagus, mohon ditingkatkan ketepatan input laporan maksimal H+1.' }
+                ]
+            },
+            {
+                id: 'siti',
+                name: 'Siti Aminah',
+                specialty: 'Coding Dasar & Scratch',
+                status: 'free',
+                distance: '5.0 km',
+                note: 'Standby pengganti',
+                totalTeaching: 31,
+                targetSessions: 32,
+                lateReports: 1,
+                lateAttendance: 1,
+                rating: 4.6,
+                disciplineRate: 94,
+                reviews: [
+                    { by: 'Rizky Ramadhan', date: '01 Des 2026', rating: 5, indicators: ['Ketepatan Waktu Hadir', 'Penguasaan Materi'], comment: 'Kooperatif dan materi tersampaikan dengan rapi.' }
+                ]
+            },
+            {
+                id: 'kamaludin',
+                name: 'Kamaludin Azhari',
+                specialty: 'Coding Scratch (SD Pamardi)',
+                status: 'conflict',
+                conflictDetail: 'Mengajar di SD Pamardi Yuwana Bhakti (08:00 - 09:30)',
+                totalTeaching: 46,
+                targetSessions: 48,
+                lateReports: 2,
+                lateAttendance: 1,
+                rating: 4.7,
+                disciplineRate: 94,
+                reviews: [
+                    { by: 'Novandi', date: '02 Des 2026', rating: 5, indicators: ['Komunikasi dengan PIC Sekolah', 'Penguasaan Materi'], comment: 'Rekap presensi siswa di SD Pamardi selalu rapi dan sesuai.' }
+                ]
+            },
+            {
+                id: 'anissa',
+                name: 'Anissa Febrina Andreany',
+                specialty: 'Asisten & Instruktur Scratch',
+                status: 'conflict',
+                conflictDetail: 'Bertugas sebagai Asisten di MIS Al Husna',
+                totalTeaching: 44,
+                targetSessions: 45,
+                lateReports: 0,
+                lateAttendance: 0,
+                rating: 4.9,
+                disciplineRate: 100,
+                reviews: [
+                    { by: 'Novandi', date: '08 Des 2026', rating: 5, indicators: ['Ketepatan Waktu Hadir', 'Ketepatan Kirim Laporan BAP'], comment: 'Zero keterlambatan hadir maupun laporan sepanjang semester.' }
+                ]
+            },
+            {
+                id: 'ferdy',
+                name: 'Ferdy Ariswenda',
+                specialty: 'Robotik Microbit & Scratch',
+                status: 'conflict',
+                conflictDetail: 'Mengajar di SDI Raudhatul Muttaqin',
+                totalTeaching: 39,
+                targetSessions: 42,
+                lateReports: 2,
+                lateAttendance: 2,
+                rating: 4.4,
+                disciplineRate: 90,
+                reviews: [
+                    { by: 'Novandi', date: '25 Nov 2026', rating: 4, indicators: ['Penguasaan Materi'], comment: 'Materi robotik dikuasai dengan sangat baik, perhatikan estimasi perjalanan agar tidak telat.' }
+                ]
+            },
+            {
+                id: 'renal',
+                name: 'Muhamad Renal',
+                specialty: 'Coding Scratch (Instruktur Utama)',
+                status: 'off',
+                offType: 'Izin H-1',
+                offReason: 'Kontrol kesehatan keluarga di RS (Diajukan kemarin 16:45)',
+                totalTeaching: 44,
+                targetSessions: 46,
+                lateReports: 1,
+                lateAttendance: 0,
+                rating: 4.8,
+                disciplineRate: 98,
+                reviews: [
+                    { by: 'Novandi', date: '05 Des 2026', rating: 5, indicators: ['Komunikasi dengan PIC Sekolah', 'Ketepatan Waktu Hadir'], comment: 'Selalu menginfokan izin jauh-jauh hari (H-1) sehingga mudah dicarikan pengganti.' }
+                ]
+            },
+            {
+                id: 'bagus',
+                name: 'Bagus Setiawan',
+                specialty: 'Robotik & Coding',
+                status: 'off',
+                offType: 'Cuti Tahunan',
+                offReason: 'Cuti acara keluarga (10 - 12 Des 2026)',
+                totalTeaching: 36,
+                targetSessions: 40,
+                lateReports: 1,
+                lateAttendance: 1,
+                rating: 4.6,
+                disciplineRate: 95,
+                reviews: []
+            },
+            {
+                id: 'dewi',
+                name: 'Dewi Lestari',
+                specialty: 'Coding & Desain',
+                status: 'off',
+                offType: 'Libur Rutin',
+                offReason: 'Jadwal libur rutin setiap hari Jumat',
+                totalTeaching: 40,
+                targetSessions: 40,
+                lateReports: 0,
+                lateAttendance: 0,
+                rating: 4.9,
+                disciplineRate: 100,
+                reviews: []
+            }
+        ];
+
+        let currentEvalStar = 5;
+
+        // Data Sesi untuk Halaman 1 (Instructor Self-Reschedule Mode - Mirip Foto 1)
+        const instructorSessionsData = [
+            { id: 14, date: '08/01/2027', time: '11:20 - 12:50', status: 'Terjadwal', locked: true, sourceNote: '', isSubstitute: false, schoolInfo: '' },
+            { id: 15, date: '15/01/2027', time: '11:20 - 12:50', status: 'Terjadwal', locked: false, sourceNote: '', isSubstitute: false, schoolInfo: '' },
+            { id: 16, date: '22/01/2027', time: '11:20 - 12:50', status: 'Terjadwal', locked: false, sourceNote: '', isSubstitute: false, schoolInfo: '' },
+            { id: 17, date: '29/01/2027', time: '11:20 - 12:50', status: 'Terjadwal', locked: false, sourceNote: '', isSubstitute: false, schoolInfo: '' },
+            { id: 18, date: '05/02/2027', time: '11:20 - 12:50', status: 'Terjadwal', locked: false, sourceNote: '', isSubstitute: false, schoolInfo: '' },
+            { id: 19, date: '12/02/2027', time: '11:20 - 12:50', status: 'Terjadwal', locked: false, sourceNote: '', isSubstitute: false, schoolInfo: '' }
+        ];
+
+        // Data Bursa Jadwal Kosong Sekolah Lain (Untuk Instruktur Mengajukan Diri Sebagai Pengganti)
+        const vacantSchoolSlotsData = [
+            {
+                id: 'vac-1',
+                sessionNumber: 14,
+                schoolName: 'SDN Jatirahayu V',
+                rombel: 'Rombel 1',
+                program: 'Ekskul Coding Scratch',
+                date: '11/12/2026',
+                time: '08:00 - 09:30',
+                address: 'Jl. Raya Hankam No. 45, Jatirahayu, Pondokmelati, Bekasi',
+                originalInstructor: 'Muhamad Renal',
+                absenceReason: 'Izin H-1 (Kontrol kesehatan keluarga di RS)',
+                picName: 'Bapak Drs. Hendra Wijaya, M.Pd',
+                picRole: 'Kepala Sekolah',
+                picPhone: '081298765432',
+                claimedBy: null,
+                syncToAdminSession: true
+            },
+            {
+                id: 'vac-2',
+                sessionNumber: 17,
+                schoolName: 'SD Pamardi Yuwana Bhakti',
+                rombel: 'Rombel 2',
+                program: 'Ekskul Coding Scratch',
+                date: '14/12/2026',
+                time: '13:00 - 14:30',
+                address: 'Jl. Cendrawasih No. 12, Komplek Bumi Nasio Indah, Bekasi',
+                originalInstructor: 'Kamaludin Azhari',
+                absenceReason: 'Izin Tugas Luar Kota (Workshop Kurikulum)',
+                picName: 'Ibu Ida',
+                picRole: 'PIC Ekstrakurikuler',
+                picPhone: '0881080630534',
+                claimedBy: null,
+                syncToAdminSession: false
+            },
+            {
+                id: 'vac-3',
+                sessionNumber: 12,
+                schoolName: 'SDIT Baiturrahman Citra',
+                rombel: 'Rombel 1',
+                program: 'Ekskul Robotik Microbit',
+                date: '16/12/2026',
+                time: '10:00 - 11:30',
+                address: 'Perumahan Citra Gran Blok H4, Cibubur',
+                originalInstructor: 'Ferdy Ariswenda',
+                absenceReason: 'Sakit (Surat Keterangan Dokter)',
+                picName: 'Ustadz Ahmad Fauzi, S.Pd.I',
+                picRole: 'PIC Ekskul & Kesiswaan',
+                picPhone: '085711223344',
+                claimedBy: null,
+                syncToAdminSession: false
+            }
+        ];
+
+        // Data Rapor & Status Nilai / TTD Digital Instruktur (Mirip Foto 3)
+        const raporRombelData = [
+            {
+                id: 'r1',
+                school: 'MIS AL HUSNA',
+                code: '#198',
+                rombel: 'Rombel 1',
+                kelas: 'III Imam Hambali +2 kelas',
+                program: 'Ekskul Coding Scratch',
+                instructor: 'Ilah Wasilah',
+                students: 23,
+                raporDone: 23,
+                sertifDone: 0,
+                nilaiInputted: true,
+                ttdSigned: true,
+                signedTime: 'Hari ini, 08:15 WIB'
+            },
+            {
+                id: 'r2',
+                school: 'MIS AL HUSNA',
+                code: '#199',
+                rombel: 'Rombel 2',
+                kelas: 'II Usman +11 kelas',
+                program: 'Ekskul Coding Scratch',
+                instructor: 'Anissa Febrina Andreany',
+                students: 22,
+                raporDone: 22,
+                sertifDone: 0,
+                nilaiInputted: true,
+                ttdSigned: false,
+                signedTime: 'Nilai masuk, menunggu TTD Digital'
+            },
+            {
+                id: 'r3',
+                school: 'MIS AL HUSNA',
+                code: '#200',
+                rombel: 'Rombel 3',
+                kelas: 'IV AL Bukhori +6 kelas',
+                program: 'Ekskul Coding Scratch',
+                instructor: 'Anissa Febrina Andreany',
+                students: 25,
+                raporDone: 0,
+                sertifDone: 0,
+                nilaiInputted: false,
+                ttdSigned: false,
+                signedTime: 'Belum input nilai & TTD'
+            },
+            {
+                id: 'r4',
+                school: 'MIS AL HUSNA',
+                code: '#201',
+                rombel: 'Rombel 4',
+                kelas: 'VI Usamah +9 kelas',
+                program: 'Ekskul Coding Scratch',
+                instructor: 'Ilah Wasilah',
+                students: 32,
+                raporDone: 32,
+                sertifDone: 32,
+                nilaiInputted: true,
+                ttdSigned: true,
+                signedTime: 'Kemarin, 19:40 WIB'
+            },
+            {
+                id: 'r5',
+                school: 'MIS MAZROATUL ULUM',
+                code: '#189',
+                rombel: 'Rombel 1',
+                kelas: '1C Alexandria +5 kelas',
+                program: 'Ekskul Coding Scratch',
+                instructor: 'Diah Jubaedah',
+                students: 17,
+                raporDone: 0,
+                sertifDone: 0,
+                nilaiInputted: true,
+                ttdSigned: false,
+                signedTime: 'Nilai masuk, menunggu TTD Digital'
+            },
+            {
+                id: 'r6',
+                school: 'SDIT BAITURRAHMAN CITRA',
+                code: '#48',
+                rombel: 'Rombel 3',
+                kelas: '5 Hamzah +8 kelas',
+                program: 'Ekskul Coding Scratch',
+                instructor: 'Fikhih Anantatur Syadat',
+                students: 14,
+                raporDone: 0,
+                sertifDone: 0,
+                nilaiInputted: false,
+                ttdSigned: false,
+                signedTime: 'Belum input nilai & TTD'
+            },
+            {
+                id: 'r7',
+                school: 'SDIT BAITUSSALAM',
+                code: '#59',
+                rombel: 'Rombel 1',
+                kelas: '4A',
+                program: 'Ekskul Robotik Microbit Learning Kit',
+                instructor: 'Ferdy Ariswenda',
+                students: 23,
+                raporDone: 0,
+                sertifDone: 0,
+                nilaiInputted: true,
+                ttdSigned: true,
+                signedTime: 'Hari ini, 07:50 WIB'
+            }
+        ];
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNotifications();
+            renderAdminScheduleSection();
+            renderVacantSchoolSlots();
+            renderInstructorSessionList();
+            renderRaporTable();
+            renderPerformancePage();
+            lucide.createIcons();
+        });
+
+        // =========================================================================
+        // NAVIGATION & ROLE SWITCHING LOGIC (ADMIN VS INSTRUKTUR)
+        // =========================================================================
+        function toggleMobileSidebar() {
+            const nav = document.getElementById('sidebarNavItems');
+            if (nav) nav.classList.toggle('hidden');
+        }
+
+        function switchPage(pageId) {
+            appState.currentPage = pageId;
+            const pages = ['jadwal', 'rekap', 'rapor', 'performa'];
+
+            pages.forEach(p => {
+                const pageEl = document.getElementById(`page-${p}`);
+                const navEl = document.getElementById(`nav-${p}`);
+                const tabTopEl = document.getElementById(`tabTop-${p}`);
+
+                if (p === pageId) {
+                    if (pageEl) pageEl.classList.remove('hidden');
+                    if (navEl) {
+                        navEl.className = 'w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-blue-50 text-blue-700 font-bold transition';
+                    }
+                    if (tabTopEl) {
+                        tabTopEl.className = 'px-3 py-1.5 rounded-lg font-bold text-xs bg-blue-600 text-white shadow-2xs transition flex items-center gap-1.5';
+                    }
+                } else {
+                    if (pageEl) pageEl.classList.add('hidden');
+                    if (navEl) {
+                        navEl.className = 'w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition';
+                    }
+                    if (tabTopEl) {
+                        tabTopEl.className = 'px-3 py-1.5 rounded-lg font-semibold text-xs bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition flex items-center gap-1.5';
+                    }
+                }
+            });
+
+            const titles = {
+                jadwal: ['Erlass Portal — Jadwal Sesi & Pengaturan Pengajar', 'Kelola jadwal pertemuan, penggantian instruktur H-1, bursa jadwal kosong, dan jadwal ulang mandiri'],
+                rekap: ['Erlass Portal — Detail Rekap Realisasi & Tagihan', 'Verifikasi kehadiran sesi dan generate otomatis pesan penagihan ke PIC / Kepala Sekolah'],
+                rapor: ['Erlass Portal — Rapor & Sertifikat Digital', 'Pemantauan real-time status pengisian nilai dan tanda tangan digital instruktur'],
+                performa: ['Erlass Portal — Performa & Penilaian Instruktur', 'Evaluasi jumlah mengajar, ketepatan laporan, kehadiran, dan rating kinerja instruktur']
+            };
+
+            if (titles[pageId]) {
+                document.getElementById('headerPageTitle').textContent = titles[pageId][0];
+                document.getElementById('headerPageSubtitle').textContent = titles[pageId][1];
+            }
+            lucide.createIcons();
+        }
+
+        function switchRole(role) {
+            appState.currentRole = role;
+            const btnAdmin = document.getElementById('roleBtnAdmin');
+            const btnInst = document.getElementById('roleBtnInstructor');
+            const adminView = document.getElementById('adminScheduleView');
+            const instView = document.getElementById('instructorScheduleView');
+            const simIzinBtn = document.getElementById('simAdminIzinBtn');
+            const roleBanner = document.getElementById('roleContextBanner');
+
+            if (role === 'admin') {
+                btnAdmin.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-white text-blue-700 shadow-2xs';
+                btnInst.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+
+                adminView.classList.remove('hidden');
+                instView.classList.add('hidden');
+                if (simIzinBtn) simIzinBtn.classList.remove('hidden');
+
+                document.getElementById('activeUserName').textContent = appState.adminName;
+                document.getElementById('activeUserRole').textContent = appState.adminDivision;
+                document.getElementById('userAvatarBadge').textContent = appState.adminName.charAt(0);
+                document.getElementById('userAvatarBadge').className = 'w-7 h-7 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center';
+                document.getElementById('modeIndicatorPill').textContent = `Admin Produksi (${appState.adminName})`;
+                document.getElementById('modeIndicatorPill').className = 'px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold';
+
+                roleBanner.className = 'p-4 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-white border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                document.getElementById('roleContextIcon').className = 'p-2.5 rounded-xl bg-blue-600 text-white shrink-0';
+                document.getElementById('roleContextBadge').textContent = 'Tampilan Akun Admin';
+                document.getElementById('roleContextBadge').className = 'text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-100 text-blue-800';
+                document.getElementById('roleContextDesc').innerHTML = `Anda login sebagai <strong>Admin (${appState.adminName})</strong>. Pantau izin H-1 instruktur, evaluasi performa kandidat, dan pilih instruktur pengganti dari daftar standby hari ini.`;
+
+                const switchQuickBtn = roleBanner.querySelector('button:last-child');
+                if (switchQuickBtn) switchQuickBtn.textContent = 'Ganti ke Akun Instruktur';
+
+                renderAdminScheduleSection();
+            } else {
+                btnInst.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-2xs';
+                btnAdmin.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+
+                adminView.classList.add('hidden');
+                instView.classList.remove('hidden');
+                if (simIzinBtn) simIzinBtn.classList.add('hidden');
+
+                document.getElementById('activeUserName').textContent = appState.instructorAccountName;
+                document.getElementById('activeUserRole').textContent = 'Instruktur Pengajar';
+                document.getElementById('userAvatarBadge').textContent = 'F';
+                document.getElementById('userAvatarBadge').className = 'w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center';
+                document.getElementById('modeIndicatorPill').textContent = `Instruktur (${appState.instructorAccountName})`;
+                document.getElementById('modeIndicatorPill').className = 'px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold';
+
+                roleBanner.className = 'p-4 rounded-2xl bg-gradient-to-r from-indigo-50 via-purple-50 to-white border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                document.getElementById('roleContextIcon').className = 'p-2.5 rounded-xl bg-indigo-600 text-white shrink-0';
+                document.getElementById('roleContextBadge').textContent = 'Tampilan Akun Instruktur';
+                document.getElementById('roleContextBadge').className = 'text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-800';
+                document.getElementById('roleContextDesc').innerHTML = `Anda login sebagai <strong>Instruktur (${appState.instructorAccountName})</strong>. Ambil jadwal kosong sekolah lain untuk menjadi pengganti atau ubah jadwal pertemuan Anda mandiri.`;
+
+                const switchQuickBtn = roleBanner.querySelector('button:last-child');
+                if (switchQuickBtn) switchQuickBtn.textContent = 'Ganti ke Akun Admin';
+
+                switchPage('jadwal');
+                renderVacantSchoolSlots();
+                renderInstructorSessionList();
+            }
+            lucide.createIcons();
+        }
+
+        function toggleRoleQuick() {
+            switchRole(appState.currentRole === 'admin' ? 'instructor' : 'admin');
+        }
+
+        // =========================================================================
+        // PAGE 1A: ADMIN SCHEDULE, PENGGANTI & RAPOR PERFORMA MINI
+        // =========================================================================
+        function renderAdminScheduleSection() {
+            const select = document.getElementById('adminInstructorSelect');
+            if (!select) return;
+
+            const freeList = adminInstructorsData.filter(i => i.status === 'free');
+            const conflictList = adminInstructorsData.filter(i => i.status === 'conflict');
+            const offList = adminInstructorsData.filter(i => i.status === 'off');
+
+            // Update pill counters
+            const btnTabLibur = document.getElementById('btnTabLibur');
+            const btnTabStandby = document.getElementById('btnTabStandby');
+            if (btnTabLibur) btnTabLibur.textContent = `🔴 Libur / Izin (${offList.length})`;
+            if (btnTabStandby) btnTabStandby.textContent = `🟢 Standby (${freeList.length})`;
+
+            // Populate dropdown with optgroups & rating
+            select.innerHTML = '';
+            const groups = [
+                { label: '🟢 TERSEDIA / STANDBY (Direkomendasikan)', list: freeList, suffix: i => `★${i.rating} • ${i.distance || 'Tersedia'}` },
+                { label: '🟡 BENTROK JADWAL', list: conflictList, suffix: i => `★${i.rating} • ${i.conflictDetail}` },
+                { label: '🔴 LIBUR / IZIN H-1', list: offList, suffix: i => `★${i.rating} • ${i.offType}` }
+            ];
+
+            groups.forEach(g => {
+                const optgroup = document.createElement('optgroup');
+                optgroup.label = g.label;
+                g.list.forEach(inst => {
+                    const opt = document.createElement('option');
+                    opt.value = inst.id;
+                    opt.textContent = `${inst.name} (${g.suffix(inst)})`;
+                    if (inst.id === appState.adminSelectedInstructor) opt.selected = true;
+                    optgroup.appendChild(opt);
+                });
+                select.appendChild(optgroup);
+            });
+
+            // Render right panel tabs (Libur & Standby)
+            const listLiburEl = document.getElementById('listTabLibur');
+            if (listLiburEl) {
+                listLiburEl.innerHTML = offList.map(inst => `
+                    <div class="p-3 bg-white rounded-xl border ${inst.id === appState.adminSelectedInstructor ? 'border-rose-400 ring-1 ring-rose-300' : 'border-slate-200'} space-y-1.5 text-xs">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="font-bold text-slate-900">${inst.name}</div>
+                                <div class="text-[10px] text-amber-700 font-bold">★ ${inst.rating.toFixed(1)} • Mengajar ${inst.totalTeaching}x • Telat: ${inst.lateAttendance}x</div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold shrink-0">${inst.offType}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">${inst.offReason}</p>
+                    </div>
+                `).join('');
+            }
+
+            const listStandbyEl = document.getElementById('listTabStandby');
+            if (listStandbyEl) {
+                listStandbyEl.innerHTML = freeList.map(inst => {
+                    const isSelected = inst.id === appState.adminSelectedInstructor;
+                    return `
+                        <div class="p-3 bg-white rounded-xl border ${isSelected ? 'border-emerald-500 bg-emerald-50/30' : 'border-slate-200 hover:border-blue-300'} space-y-2 text-xs transition">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-slate-900 truncate">${inst.name}</div>
+                                    <div class="text-[11px] text-emerald-700 font-medium">${inst.distance || 'Tersedia'} • ${inst.note || ''}</div>
+                                </div>
+                                <button type="button" onclick="selectAdminSubstitute('${inst.id}')"
+                                    class="shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${
+                                        isSelected
+                                        ? 'bg-emerald-600 text-white'
+                                        : 'bg-blue-600 hover:bg-blue-700 text-white'
+                                    }">
+                                    ${isSelected ? '✔ Terpilih' : 'Pilih Pengganti'}
+                                </button>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100 text-[10px]">
+                                <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 font-bold border border-amber-200">★ ${inst.rating.toFixed(1)}</span>
+                                <span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">Mengajar: ${inst.totalTeaching}x</span>
+                                <span class="px-1.5 py-0.5 rounded ${inst.lateReports === 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'} font-semibold">Telat Lap: ${inst.lateReports}x</span>
+                                <span class="px-1.5 py-0.5 rounded ${inst.lateAttendance === 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'} font-semibold">Telat Hadir: ${inst.lateAttendance}x</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Update Selected Instructor Validation & Mini Performance Card
+            const selectedInst = adminInstructorsData.find(i => i.id === appState.adminSelectedInstructor) || adminInstructorsData[0];
+            updateAdminConflictAndPerfCard(selectedInst);
+            lucide.createIcons();
+        }
+
+        function updateAdminConflictAndPerfCard(inst) {
+            const statusBadge = document.getElementById('adminSessionStatusBadge');
+            const statusNote = document.getElementById('adminSessionStatusNote');
+            const conflictBox = document.getElementById('adminConflictStatusBox');
+            const conflictIcon = document.getElementById('adminConflictIcon');
+            const conflictTitle = document.getElementById('adminConflictTitle');
+            const conflictDesc = document.getElementById('adminConflictDesc');
+            const perfCard = document.getElementById('adminSelectedPerfCard');
+
+            if (inst.status === 'off') {
+                statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white';
+                statusBadge.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Butuh Pengganti`;
+                statusNote.className = 'text-xs text-amber-700 font-medium';
+                statusNote.textContent = 'Menunggu instruktur pengganti';
+
+                conflictBox.className = 'p-3.5 rounded-xl border flex items-start gap-3 bg-rose-50 border-rose-200 text-rose-800';
+                conflictIcon.setAttribute('data-lucide', 'alert-octagon');
+                conflictIcon.className = 'w-5 h-5 text-rose-600 shrink-0 mt-0.5';
+                conflictTitle.textContent = `Instruktur Utama Sedang ${inst.offType}`;
+                conflictDesc.textContent = `${inst.name} berhalangan hadir (${inst.offReason}). Pilih instruktur dari daftar Standby di sebelah kanan.`;
+            } else if (inst.status === 'conflict') {
+                statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white';
+                statusBadge.innerHTML = `<i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Bentrok Jadwal`;
+                statusNote.className = 'text-xs text-rose-700 font-medium';
+                statusNote.textContent = 'Bentrok dengan jadwal sekolah lain';
+
+                conflictBox.className = 'p-3.5 rounded-xl border flex items-start gap-3 bg-rose-50 border-rose-300 text-rose-900';
+                conflictIcon.setAttribute('data-lucide', 'x-octagon');
+                conflictIcon.className = 'w-5 h-5 text-rose-600 shrink-0 mt-0.5';
+                conflictTitle.textContent = `Bentrok Jadwal Terdeteksi (${inst.name})`;
+                conflictDesc.textContent = `${inst.conflictDetail}. Pilih kandidat dari daftar Standby.`;
+            } else {
+                statusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white';
+                statusBadge.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Terjadwal`;
+                statusNote.className = 'text-xs text-emerald-700 font-medium';
+                statusNote.textContent = `Digantikan oleh ${inst.name}`;
+
+                conflictBox.className = 'p-3.5 rounded-xl border flex items-start gap-3 bg-emerald-50 border-emerald-200 text-emerald-900';
+                conflictIcon.setAttribute('data-lucide', 'check-circle-2');
+                conflictIcon.className = 'w-5 h-5 text-emerald-600 shrink-0 mt-0.5';
+                conflictTitle.textContent = `✅ Tidak Ada Bentrok Jadwal — ${inst.name} Siap Bertugas`;
+                conflictDesc.textContent = `Tersedia pada slot jam 08:00 - 09:30 WIB (${inst.distance || 'Tersedia'}).`;
+            }
+
+            if (perfCard) {
+                perfCard.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-indigo-950">Rapor Performa: ${inst.name}</span>
+                            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-extrabold text-[11px]">★ ${inst.rating.toFixed(1)} / 5.0</span>
+                        </div>
+                        <button type="button" onclick="openEvaluationModal('${inst.id}')"
+                            class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition flex items-center gap-1">
+                            <i data-lucide="star" class="w-3 h-3 text-amber-300"></i>
+                            Nilai Instruktur
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+                        <div class="p-2 rounded-lg bg-white border border-indigo-100">
+                            <span class="text-slate-400 block text-[10px]">Total Mengajar</span>
+                            <strong class="text-blue-700 text-xs">${inst.totalTeaching} Sesi</strong>
+                        </div>
+                        <div class="p-2 rounded-lg bg-white border border-indigo-100">
+                            <span class="text-slate-400 block text-[10px]">Telat Laporan</span>
+                            <strong class="${inst.lateReports === 0 ? 'text-emerald-600' : 'text-amber-600'} text-xs">${inst.lateReports} Kali</strong>
+                        </div>
+                        <div class="p-2 rounded-lg bg-white border border-indigo-100">
+                            <span class="text-slate-400 block text-[10px]">Telat Hadir</span>
+                            <strong class="${inst.lateAttendance === 0 ? 'text-emerald-600' : 'text-rose-600'} text-xs">${inst.lateAttendance} Kali</strong>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function onAdminSelectInstructor() {
+            const select = document.getElementById('adminInstructorSelect');
+            appState.adminSelectedInstructor = select.value;
+            const inst = adminInstructorsData.find(i => i.id === select.value);
+            if (inst && inst.status === 'free' && inst.id !== 'renal') {
+                document.getElementById('adminSwapNoteInput').value = `Menggantikan Muhamad Renal (Izin H-1) pada sesi 11-12-2026 pukul 08:00 - 09:30 WIB.`;
+            }
+            renderAdminScheduleSection();
+        }
+
+        function selectAdminSubstitute(instId) {
+            appState.adminSelectedInstructor = instId;
+            const inst = adminInstructorsData.find(i => i.id === instId);
+            if (inst) {
+                document.getElementById('adminSwapNoteInput').value = `Menggantikan Muhamad Renal (Izin H-1) pada sesi 11-12-2026 pukul 08:00 - 09:30 WIB.`;
+                showToast(`${inst.name} dipilih sebagai instruktur pengganti!`, 'success');
+            }
+            renderAdminScheduleSection();
+        }
+
+        function switchAdminPanelTab(tab) {
+            const btnLibur = document.getElementById('btnTabLibur');
+            const btnStandby = document.getElementById('btnTabStandby');
+            const listLibur = document.getElementById('listTabLibur');
+            const listStandby = document.getElementById('listTabStandby');
+
+            if (tab === 'libur') {
+                btnLibur.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-white text-rose-700 shadow-2xs transition';
+                btnStandby.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+                listLibur.classList.remove('hidden');
+                listStandby.classList.add('hidden');
+            } else {
+                btnStandby.className = 'py-1.5 px-2 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-2xs transition';
+                btnLibur.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+                listStandby.classList.remove('hidden');
+                listLibur.classList.add('hidden');
+            }
+        }
+
+        function focusStandbyTab() {
+            switchAdminPanelTab('standby');
+            const panel = document.getElementById('adminAvailabilityPanel');
+            if (panel) {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                panel.classList.add('ring-2', 'ring-blue-500');
+                setTimeout(() => panel.classList.remove('ring-2', 'ring-blue-500'), 1600);
+            }
+        }
+
+        function triggerH1LeaveSimulation() {
+            appState.adminSelectedInstructor = 'renal';
+            document.getElementById('adminSwapNoteInput').value = '';
+            const banner = document.getElementById('adminIzinBanner');
+            if (banner) banner.classList.remove('hidden');
+            switchAdminPanelTab('libur');
+            renderAdminScheduleSection();
+            showToast('🔔 Simulasi Notifikasi Izin H-1: Muhamad Renal berhalangan hadir pada 11-12-2026!', 'warning');
+        }
+
+        function saveAdminSchedule() {
+            const inst = adminInstructorsData.find(i => i.id === appState.adminSelectedInstructor);
+            if (!inst || inst.status !== 'free') {
+                showToast('Harap pilih instruktur pengganti yang berstatus Standby terlebih dahulu!', 'error');
+                focusStandbyTab();
+                return;
+            }
+            const banner = document.getElementById('adminIzinBanner');
+            if (banner) banner.classList.add('hidden');
+            showToast(`Perubahan jadwal disimpan! ${inst.name} resmi ditugaskan pada sesi ini.`, 'success');
+        }
+
+        // =========================================================================
+        // PAGE 1B: INSTRUCTOR SELF-RESCHEDULE & BURSA JADWAL KOSONG SEKOLAH LAIN
+        // =========================================================================
+        function renderVacantSchoolSlots() {
+            const container = document.getElementById('vacantSchoolSlotsList');
+            const badge = document.getElementById('openSlotsCountBadge');
+            if (!container) return;
+
+            const openCount = vacantSchoolSlotsData.filter(v => !v.claimedBy).length;
+            badge.textContent = `${openCount} Slot Tersedia`;
+            badge.className = openCount > 0
+                ? 'px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-extrabold'
+                : 'px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold';
+
+            container.innerHTML = vacantSchoolSlotsData.map(slot => {
+                const isClaimed = Boolean(slot.claimedBy);
+
+                return `
+                    <div class="bg-white rounded-2xl border ${isClaimed ? 'border-emerald-400 ring-1 ring-emerald-200' : 'border-slate-200 hover:border-emerald-400'} p-4 shadow-2xs flex flex-col justify-between gap-3.5 transition">
+                        <div class="space-y-2.5">
+                            <!-- Top Badges -->
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold">
+                                    ${slot.program}
+                                </span>
+                                ${isClaimed
+                                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3 h-3"></i> Diambil oleh Anda</span>`
+                                    : `<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">Butuh Pengganti</span>`
+                                }
+                            </div>
+
+                            <!-- School & Rombel -->
+                            <div>
+                                <h4 class="font-extrabold text-sm text-slate-900">${slot.schoolName} <span class="text-slate-500 font-semibold">(${slot.rombel})</span></h4>
+                                <p class="text-[11px] text-slate-500 flex items-start gap-1 mt-0.5">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5"></i>
+                                    <span>${slot.address}</span>
+                                </p>
+                            </div>
+
+                            <!-- Date, Time & Original Instructor -->
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1 text-[11px]">
+                                <div class="flex items-center justify-between font-bold text-slate-800">
+                                    <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-blue-600"></i> ${slot.date}</span>
+                                    <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-blue-600"></i> ${slot.time}</span>
+                                </div>
+                                <div class="text-rose-700 pt-1 border-t border-slate-200/70">
+                                    Menggantikan: <strong>${slot.originalInstructor}</strong>
+                                    <span class="block text-[10px] text-slate-500">Alasan: ${slot.absenceReason}</span>
+                                </div>
+                            </div>
+
+                            <!-- Kontak Kepala Sekolah / PIC Sekolah -->
+                            <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80 space-y-1.5 text-[11px]">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-800">Kontak ${slot.picRole}</span>
+                                    <span class="font-mono font-bold text-emerald-700">${slot.picPhone}</span>
+                                </div>
+                                <div class="font-bold text-slate-900">${slot.picName}</div>
+                                <button type="button" onclick="openClaimSubstituteModal('${slot.id}', 'contact')"
+                                    class="w-full mt-1 py-1.5 px-2.5 rounded-lg bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-300 hover:border-emerald-600 font-bold text-[11px] transition flex items-center justify-center gap-1.5">
+                                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                    Hubungi ${slot.picRole} (Template WA)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Action Button -->
+                        <div class="pt-1">
+                            ${isClaimed
+                                ? `<button type="button" onclick="openClaimSubstituteModal('${slot.id}', 'contact')"
+                                    class="w-full py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
+                                    Terkonfirmasi • Kirim Info ke PIC
+                                </button>`
+                                : `<button type="button" onclick="openClaimSubstituteModal('${slot.id}', 'claim')"
+                                    class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5">
+                                    <i data-lucide="hand-helping" class="w-4 h-4"></i>
+                                    Ambil Jadwal Pengganti
+                                </button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function openClaimSubstituteModal(slotId, mode = 'claim') {
+            const slot = vacantSchoolSlotsData.find(s => s.id === slotId);
+            if (!slot) return;
+
+            const isClaimed = Boolean(slot.claimedBy);
+            const waTemplate = `Assalamu'alaikum Wr. Wb. / Selamat Pagi,\nYth. *${slot.picName}* (${slot.picRole})\n*${slot.schoolName}*\n\nPerkenalkan saya *${appState.instructorAccountName}* dari *Erlass Institute — Coding Erlass*. Menginformasikan bahwa saya akan bertugas sebagai *Instruktur Pengganti* untuk menggantikan *${slot.originalInstructor}* yang sedang berhalangan hadir pada:\n\n• *Program:* ${slot.program} (${slot.rombel})\n• *Hari / Tanggal:* ${slot.date}\n• *Waktu:* ${slot.time} WIB\n\nMohon izin dan arahannya saat tiba di sekolah nanti. Terima kasih banyak atas perhatian Bapak/Ibu.`;
+
+            document.getElementById('claimModalHeaderTitle').textContent = mode === 'contact'
+                ? `Hubungi ${slot.picRole} — ${slot.schoolName}`
+                : `Konfirmasi Ambil Jadwal Pengganti`;
+
+            document.getElementById('claimModalBody').innerHTML = `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-sm text-slate-900">${slot.schoolName} (${slot.rombel})</span>
+                        <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">${slot.program}</span>
+                    </div>
+                    <div class="text-slate-600">📅 <strong>${slot.date}</strong> • ⏰ <strong>${slot.time} WIB</strong></div>
+                    <div class="text-slate-500 text-[11px]">📍 ${slot.address}</div>
+                    <div class="text-rose-700 text-[11px] pt-1 border-t border-slate-200/70">
+                        Menggantikan: <strong>${slot.originalInstructor}</strong> (${slot.absenceReason})
+                    </div>
+                </div>
+
+                <!-- Info PIC / Kepala Sekolah & Template Konfirmasi WA -->
+                <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-indigo-950">Kontak ${slot.picRole}: ${slot.picName}</span>
+                        <span class="font-mono font-extrabold text-emerald-700">${slot.picPhone}</span>
+                    </div>
+                    <label class="block text-[11px] font-semibold text-slate-600">Template Pesan Konfirmasi Langsung ke ${slot.picRole}:</label>
+                    <textarea id="substituteWaTemplateBox" rows="7" class="w-full p-3 rounded-xl border border-indigo-200 bg-white font-mono text-[11px] text-slate-800 leading-relaxed">${waTemplate}</textarea>
+                    <div class="flex flex-wrap items-center justify-end gap-2">
+                        <button type="button" onclick="copySubstituteWaText()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-[11px] flex items-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Pesan
+                        </button>
+                        <button type="button" onclick="sendSubstituteWaMessage('${slot.picName}', '${slot.picPhone}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] flex items-center gap-1">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i> Kirim Info ke WA ${slot.picRole}
+                        </button>
+                    </div>
+                </div>
+
+                ${!isClaimed ? `
+                <form onsubmit="confirmClaimSubstituteSlot(event, '${slot.id}')" class="space-y-3 pt-1">
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 cursor-pointer">
+                        <input type="checkbox" required checked class="mt-0.5 rounded text-emerald-600">
+                        <span class="text-[11px] text-amber-950 font-medium leading-relaxed">
+                            Saya menyatakan bersedia menggantikan jadwal mengajar ini secara penuh dan akan menghubungi <strong>${slot.picName} (${slot.picRole})</strong> untuk konfirmasi kehadiran.
+                        </span>
+                    </label>
+                    <div class="flex justify-end gap-2 pt-1">
+                        <button type="button" onclick="closeClaimSubstituteModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold">Batal</button>
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs flex items-center gap-1.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            Konfirmasi & Masukkan ke Jadwal Saya
+                        </button>
+                    </div>
+                </form>
+                ` : `
+                <div class="flex justify-end pt-1">
+                    <button type="button" onclick="closeClaimSubstituteModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-white font-bold">Tutup</button>
+                </div>
+                `}
+            `;
+
+            document.getElementById('claimSubstituteModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeClaimSubstituteModal() {
+            document.getElementById('claimSubstituteModal').classList.add('hidden');
+        }
+
+        function copySubstituteWaText() {
+            const box = document.getElementById('substituteWaTemplateBox');
+            box.select();
+            document.execCommand('copy');
+            showToast('Template konfirmasi ke PIC/Kepala Sekolah berhasil disalin!', 'success');
+        }
+
+        function sendSubstituteWaMessage(picName, picPhone) {
+            showToast(`Pesan konfirmasi pengganti terkirim via WhatsApp ke ${picName} (${picPhone})!`, 'success');
+        }
+
+        function confirmClaimSubstituteSlot(e, slotId) {
+            e.preventDefault();
+            const slot = vacantSchoolSlotsData.find(s => s.id === slotId);
+            if (!slot || slot.claimedBy) return;
+
+            slot.claimedBy = appState.instructorAccountName;
+
+            // 1. Tambahkan otomatis ke daftar "Jadwal Mengajar Saya" milik instruktur
+            instructorSessionsData.unshift({
+                id: slot.sessionNumber,
+                date: slot.date,
+                time: slot.time,
+                status: 'Terjadwal',
+                locked: true,
+                isSubstitute: true,
+                schoolInfo: `${slot.schoolName} (${slot.rombel}) — ${slot.program}`,
+                sourceNote: `Pengganti untuk ${slot.originalInstructor} • PIC: ${slot.picName} (${slot.picPhone})`
+            });
+
+            // 2. Jika slot tersebut terhubung ke sesi Admin (SDN Jatirahayu V), sinkronkan otomatis ke tampilan Admin
+            if (slot.syncToAdminSession) {
+                const fikhihAdminRecord = adminInstructorsData.find(i => i.id === 'fikhih');
+                if (fikhihAdminRecord) {
+                    fikhihAdminRecord.status = 'free';
+                    fikhihAdminRecord.distance = 'Diambil Mandiri oleh Instruktur';
+                    fikhihAdminRecord.note = 'Mengambil jadwal pengganti SDN Jatirahayu V';
+                }
+                appState.adminSelectedInstructor = 'fikhih';
+                document.getElementById('adminSwapNoteInput').value = `Diambil mandiri oleh ${appState.instructorAccountName} menggantikan Muhamad Renal (Izin H-1) pada sesi 11-12-2026.`;
+                const adminBanner = document.getElementById('adminIzinBanner');
+                if (adminBanner) adminBanner.classList.add('hidden');
+                renderAdminScheduleSection();
+            }
+
+            // 3. Tambahkan notifikasi real-time untuk Admin
+            appState.notifications.unshift({
+                id: Date.now(),
+                type: 'success',
+                title: `Jadwal Pengganti Diambil — ${slot.schoolName}`,
+                desc: `${appState.instructorAccountName} mengajukan diri menggantikan ${slot.originalInstructor} (${slot.date} • ${slot.time}).`,
+                time: 'Baru saja',
+                targetPage: 'jadwal'
+            });
+            renderNotifications();
+
+            closeClaimSubstituteModal();
+            renderVacantSchoolSlots();
+            renderInstructorSessionList();
+            showToast(`Berhasil! Jadwal ${slot.schoolName} (${slot.date}) masuk ke Jadwal Mengajar Anda & Admin otomatis terinfokan.`, 'success');
+        }
+
+        function renderInstructorSessionList() {
+            const container = document.getElementById('instructorSessionsList');
+            container.innerHTML = instructorSessionsData.map(s => {
+                const statusBadge = s.status === 'Terjadwal'
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">Terjadwal</span>`
+                    : s.status === 'Dijadwalkan Ulang'
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold">Dijadwalkan Ulang</span>`
+                    : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Diliburkan</span>`;
+
+                const substituteBadge = s.isSubstitute
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">✨ Jadwal Pengganti</span>`
+                    : '';
+
+                return `
+                    <div class="bg-white rounded-2xl border ${s.isSubstitute ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200'} p-4 sm:p-5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-blue-300 transition">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-extrabold text-sm text-slate-900">Pertemuan ${s.id}</span>
+                                ${substituteBadge}
+                                ${statusBadge}
+                                ${s.locked ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold">★ Terkunci (Manual)</span>` : ''}
+                                <button type="button" onclick="openInstructorRescheduleModal(${s.id})" class="text-blue-600 hover:text-blue-800 p-1 rounded" title="Ubah jadwal pertemuan ini">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                            ${s.schoolInfo ? `<div class="text-xs font-bold text-emerald-800">🏫 ${s.schoolInfo}</div>` : ''}
+                            <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600">
+                                <span class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i> ${s.date}</span>
+                                <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i> ${s.time}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 space-y-0.5 pt-0.5">
+                                <div>👤 Instruktur: <strong class="text-slate-700">${appState.instructorAccountName}</strong></div>
+                                ${!s.isSubstitute ? `<div>👥 Asisten: <span class="text-slate-600">Anissa Febrina Andreany</span></div>` : ''}
+                                ${s.sourceNote ? `<div class="mt-1 inline-block px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 font-medium border border-indigo-200">ℹ️ ${s.sourceNote}</div>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="shrink-0 self-end sm:self-center">
+                            <button type="button" onclick="openInstructorRescheduleModal(${s.id})"
+                                class="px-4 py-2.5 rounded-xl border border-amber-400 bg-amber-50/50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition flex items-center gap-2">
+                                <i data-lucide="calendar-x-2" class="w-4 h-4"></i>
+                                Libur / Jadwal Ulang
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openInstructorRescheduleModal(sessionId) {
+            appState.activeModalSessionId = sessionId;
+            const session = instructorSessionsData.find(s => s.id === sessionId);
+            document.getElementById('modalInstSessionTitle').textContent = `Pertemuan ${session.id} (${session.date} • ${session.time})`;
+            document.getElementById('instructorRescheduleModal').classList.remove('hidden');
+        }
+
+        function closeInstructorModal() {
+            document.getElementById('instructorRescheduleModal').classList.add('hidden');
+        }
+
+        function toggleNewScheduleFields() {
+            const val = document.getElementById('instChangeType').value;
+            const box = document.getElementById('newScheduleDateTimeFields');
+            if (val === 'libur') {
+                box.classList.add('hidden');
+            } else {
+                box.classList.remove('hidden');
+            }
+        }
+
+        function submitInstructorReschedule(e) {
+            e.preventDefault();
+            const session = instructorSessionsData.find(s => s.id === appState.activeModalSessionId);
+            if (!session) return;
+
+            const source = document.querySelector('input[name="infoSource"]:checked').value;
+            const type = document.getElementById('instChangeType').value;
+            const reason = document.getElementById('instRescheduleReason').value;
+
+            if (type === 'reschedule') {
+                const rawDate = document.getElementById('instNewDate').value;
+                const [y, m, d] = rawDate.split('-');
+                const start = document.getElementById('instNewStart').value;
+                const end = document.getElementById('instNewEnd').value;
+
+                session.date = `${d}/${m}/${y}`;
+                session.time = `${start} - ${end}`;
+                session.status = 'Dijadwalkan Ulang';
+                session.locked = true;
+                session.sourceNote = `Diubah mandiri oleh Instruktur (${source}): ${reason}`;
+            } else {
+                session.status = 'Diliburkan';
+                session.locked = true;
+                session.sourceNote = `Diliburkan mandiri (${source}): ${reason}`;
+            }
+
+            // Add notification for Admin
+            appState.notifications.unshift({
+                id: Date.now(),
+                type: 'info',
+                title: `Perubahan Jadwal Mandiri — Pertemuan ${session.id}`,
+                desc: `${appState.instructorAccountName} mengubah jadwal berdasarkan ${source}.`,
+                time: 'Baru saja',
+                targetPage: 'jadwal'
+            });
+            renderNotifications();
+
+            closeInstructorModal();
+            renderInstructorSessionList();
+            showToast(`Pertemuan ${session.id} berhasil diperbarui (${source}) & terkunci otomatis!`, 'success');
+        }
+
+        // =========================================================================
+        // PAGE 2: BILLING / PENAGIHAN AUTOMATIC GENERATOR LOGIC (FOTO 2)
+        // =========================================================================
+        function openBillingGeneratorModal(recipientType = 'pic') {
+            document.getElementById('billingRecipientType').value = recipientType;
+            document.getElementById('modalAdminSenderName').textContent = appState.adminName;
+            document.getElementById('billingSenderInput').value = `${appState.adminName} (${appState.adminDivision})`;
+            regenerateBillingTemplate();
+            document.getElementById('billingGeneratorModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeBillingModal() {
+            document.getElementById('billingGeneratorModal').classList.add('hidden');
+        }
+
+        function regenerateBillingTemplate() {
+            const recipient = document.getElementById('billingRecipientType').value;
+            const adminName = appState.adminName;
+            const adminDiv = appState.adminDivision;
+
+            const greeting = recipient === 'pic'
+                ? `Yth. *Ibu Ida* (Penanggung Jawab Ekstrakurikuler)\nSD Pamardi Yuwana Bhakti`
+                : `Yth. *Bapak/Ibu Kepala Sekolah*\nSD Pamardi Yuwana Bhakti`;
+
+            const template = `Assalamu'alaikum Wr. Wb. / Selamat Pagi,\n${greeting}\n\nPerkenalkan saya *${adminName}* (${adminDiv}) dari *Erlass Institute — Coding Erlass*. Bersama pesan ini kami sampaikan rekapitulasi realisasi pembelajaran sekaligus rincian penagihan program ekstrakurikuler dengan detail sebagai berikut:\n\n• *No. Referensi Rekap:* Rekap/Prodk-EPI/202611/20223634/002\n• *Program Ekskul:* Ekskul Coding Scratch (2 Rombel)\n• *Periode Tagihan:* Rekap Bulan ke-4 (November 2026)\n• *Rentang Sesi Terlaksana:* Pertemuan 13 s/d 16 (05, 12, 19, dan 26 Nov 2026)\n• *Instruktur Pengajar:* Kamaludin Azhari\n• *Jumlah Siswa Tertagih:* 13 Siswa (Rombel 1)\n• *Total Tagihan Periode Ini:* Rp 1.950.000,-\n\nMohon kesediaan Bapak/Ibu untuk melakukan konfirmasi kesesuaian data kehadiran tersebut agar dapat kami lanjutkan ke penerbitan Invoice resmi.\n\nTerima kasih atas kerja sama dan perhatiannya.\n\nHormat kami,\n*${adminName}*\n_${adminDiv} — Erlass Institute_`;
+
+            document.getElementById('generatedBillingTextarea').value = template;
+        }
+
+        function copyBillingText() {
+            const textarea = document.getElementById('generatedBillingTextarea');
+            textarea.select();
+            document.execCommand('copy');
+            showToast('Template pesan penagihan berhasil disalin ke clipboard!', 'success');
+        }
+
+        function sendBillingViaWA() {
+            closeBillingModal();
+            showToast(`Pesan penagihan atas nama ${appState.adminName} terkirim ke WhatsApp Ibu Ida (0881080630534)!`, 'success');
+        }
+
+        // =========================================================================
+        // PAGE 3: RAPOR & NOTIFIKASI NILAI + TTD DIGITAL INSTRUKTUR (FOTO 3)
+        // =========================================================================
+        function renderRaporTable() {
+            const schoolFilter = document.getElementById('raporSchoolFilter').value;
+            const searchQuery = document.getElementById('raporSearchInput').value.toLowerCase();
+            const tbody = document.getElementById('raporTableBody');
+
+            const filtered = raporRombelData.filter(item => {
+                const matchSchool = schoolFilter === 'all' || item.school === schoolFilter;
+                const matchQuery = item.school.toLowerCase().includes(searchQuery) ||
+                                   item.instructor.toLowerCase().includes(searchQuery) ||
+                                   item.kelas.toLowerCase().includes(searchQuery);
+                return matchSchool && matchQuery;
+            });
+
+            tbody.innerHTML = filtered.map(item => {
+                let statusHtml = '';
+                if (item.nilaiInputted && item.ttdSigned) {
+                    statusHtml = `
+                        <div class="inline-flex flex-col gap-1">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-[11px]">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                Nilai & TTD Digital Lengkap
+                            </span>
+                            <span class="text-[10px] text-slate-400">Dikonfirmasi: ${item.signedTime}</span>
+                        </div>
+                    `;
+                } else if (item.nilaiInputted && !item.ttdSigned) {
+                    statusHtml = `
+                        <div class="inline-flex flex-col gap-1">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-300 font-bold text-[11px]">
+                                <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-amber-600"></i>
+                                Nilai Masuk • Menunggu TTD Digital
+                            </span>
+                            <button type="button" onclick="remindInstructorTTD('${item.instructor}', '${item.school}')" class="text-left text-[10px] text-blue-600 hover:underline font-semibold">
+                                🔔 Kirim Pengingat TTD ke ${item.instructor}
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    statusHtml = `
+                        <div class="inline-flex flex-col gap-1">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-rose-600"></i>
+                                Belum Input Nilai & TTD
+                            </span>
+                            <button type="button" onclick="remindInstructorTTD('${item.instructor}', '${item.school}')" class="text-left text-[10px] text-blue-600 hover:underline font-semibold">
+                                🔔 Ingatkan Instruktur
+                            </button>
+                        </div>
+                    `;
+                }
+
+                const canGenerate = item.nilaiInputted && item.ttdSigned;
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3.5 px-4">
+                            <div class="font-extrabold text-slate-900">${item.school} <span class="text-slate-400 font-normal">${item.code}</span></div>
+                            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                <span class="font-semibold text-slate-600">${item.rombel}</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">${item.kelas}</span>
+                                <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-bold">${item.program}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+                                <i data-lucide="user" class="w-3 h-3"></i> ${item.instructor}
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            ${statusHtml}
+                        </td>
+                        <td class="py-3.5 px-3 text-center">
+                            <div class="font-bold text-slate-800">${item.students} Siswa</div>
+                            <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">${item.students} Siswa</span>
+                        </td>
+                        <td class="py-3.5 px-3 text-center space-y-1">
+                            <div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${item.raporDone > 0 ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                                    Rapor ${item.raporDone}/${item.students}
+                                </span>
+                            </div>
+                            <div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${item.sertifDone > 0 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                                    Sertif ${item.sertifDone}/${item.students}
+                                </span>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4 text-right">
+                            <div class="inline-flex flex-col gap-1.5">
+                                <div class="flex items-center justify-end gap-1.5">
+                                    <button type="button" onclick="handleGenerateRapor('${item.id}')"
+                                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition ${
+                                            canGenerate
+                                            ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-2xs'
+                                            : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                        }">
+                                        <i data-lucide="refresh-cw" class="w-3 h-3"></i> Generate Rapor
+                                    </button>
+                                    <button type="button" onclick="openRaporDetailModal('${item.id}')"
+                                        class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-semibold flex items-center gap-1">
+                                        <i data-lucide="eye" class="w-3 h-3"></i> Cek Detail
+                                    </button>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function simulateInstructorSignRapor() {
+            const target = raporRombelData.find(r => !r.ttdSigned);
+            if (!target) {
+                showToast('Semua instruktur pada daftar sudah menyelesaikan Nilai & TTD Digital!', 'info');
+                return;
+            }
+
+            target.nilaiInputted = true;
+            target.ttdSigned = true;
+            target.raporDone = target.students;
+            target.signedTime = 'Baru saja (Real-Time)';
+
+            appState.notifications.unshift({
+                id: Date.now(),
+                type: 'success',
+                title: `Nilai & TTD Digital Masuk — ${target.school}`,
+                desc: `${target.instructor} telah mengisi nilai & tanda tangan digital untuk ${target.rombel}. Rapor siap dicetak!`,
+                time: 'Baru saja',
+                targetPage: 'rapor'
+            });
+
+            renderNotifications();
+            renderRaporTable();
+            showToast(`🔔 Pemberitahuan: ${target.instructor} baru saja memasukkan Nilai & TTD Digital untuk ${target.school} (${target.rombel})!`, 'success');
+        }
+
+        function remindInstructorTTD(instructorName, schoolName) {
+            showToast(`Notifikasi pengingat WhatsApp dikirim ke ${instructorName} untuk segera melengkapi Nilai & TTD Digital ${schoolName}.`, 'info');
+        }
+
+        function handleGenerateRapor(id) {
+            const item = raporRombelData.find(r => r.id === id);
+            if (!item.nilaiInputted || !item.ttdSigned) {
+                showToast(`Belum bisa generate rapor: ${item.instructor} belum melengkapi Nilai & Tanda Tangan Digital!`, 'warning');
+                return;
+            }
+            item.raporDone = item.students;
+            renderRaporTable();
+            showToast(`Berhasil generate ${item.students} Rapor PDF lengkap dengan TTD Digital ${item.instructor}!`, 'success');
+        }
+
+        function openRaporDetailModal(id) {
+            const item = raporRombelData.find(r => r.id === id);
+            const body = document.getElementById('raporModalBody');
+            body.innerHTML = `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                    <div class="font-extrabold text-sm text-slate-900">${item.school} — ${item.rombel}</div>
+                    <div class="text-slate-500">Instruktur: <strong>${item.instructor}</strong> • Total Peserta: <strong>${item.students} Siswa</strong></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-3 rounded-xl border ${item.nilaiInputted ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+                        <div class="text-[11px] font-bold">1. Input Nilai Akhir</div>
+                        <div class="text-sm font-extrabold mt-1">${item.nilaiInputted ? '✅ Sudah Diinput' : '❌ Belum Diinput'}</div>
+                    </div>
+                    <div class="p-3 rounded-xl border ${item.ttdSigned ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'}">
+                        <div class="text-[11px] font-bold">2. Tanda Tangan Digital</div>
+                        <div class="text-sm font-extrabold mt-1">${item.ttdSigned ? '✅ Sudah Ditandatangani' : '⏳ Menunggu TTD'}</div>
+                    </div>
+                </div>
+                <div class="p-3 rounded-xl bg-blue-50/60 border border-blue-200 text-blue-900">
+                    <strong>Status Sistem:</strong> ${item.signedTime}
+                </div>
+            `;
+            document.getElementById('raporDetailModal').classList.remove('hidden');
+        }
+
+        function closeRaporModal() {
+            document.getElementById('raporDetailModal').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // PAGE 4: PERFORMA & PENILAIAN INSTRUKTUR LOGIC (FITUR BARU)
+        // =========================================================================
+        function renderPerformancePage() {
+            const query = (document.getElementById('perfSearchInput')?.value || '').toLowerCase();
+            const tbody = document.getElementById('performanceTableBody');
+            if (!tbody) return;
+
+            const filtered = adminInstructorsData.filter(i =>
+                i.name.toLowerCase().includes(query) || i.specialty.toLowerCase().includes(query)
+            );
+
+            // Hitung KPI
+            const totalSessions = adminInstructorsData.reduce((acc, cur) => acc + cur.totalTeaching, 0);
+            const totalLateRep = adminInstructorsData.reduce((acc, cur) => acc + cur.lateReports, 0);
+            const totalLateAtt = adminInstructorsData.reduce((acc, cur) => acc + cur.lateAttendance, 0);
+            const avgDisc = (adminInstructorsData.reduce((acc, cur) => acc + cur.disciplineRate, 0) / adminInstructorsData.length).toFixed(1);
+
+            document.getElementById('kpiTotalSessions').textContent = `${totalSessions} Sesi`;
+            document.getElementById('kpiTotalLateReports').textContent = `${totalLateRep} Kali`;
+            document.getElementById('kpiTotalLateAttendance').textContent = `${totalLateAtt} Kali`;
+            document.getElementById('kpiAvgDiscipline').textContent = `${avgDisc}%`;
+
+            tbody.innerHTML = filtered.map(inst => {
+                const pct = Math.round((inst.totalTeaching / inst.targetSessions) * 100);
+                const lateRepBadge = inst.lateReports === 0
+                    ? `<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">0x (Tepat Waktu)</span>`
+                    : `<span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-bold">${inst.lateReports}x Telat</span>`;
+
+                const lateAttBadge = inst.lateAttendance === 0
+                    ? `<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">0x (Disiplin)</span>`
+                    : `<span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-bold">${inst.lateAttendance}x Telat</span>`;
+
+                const latestReview = inst.reviews && inst.reviews.length > 0 ? inst.reviews[0] : null;
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-4 px-5">
+                            <div class="font-extrabold text-slate-900 text-xs sm:text-sm">${inst.name}</div>
+                            <div class="text-[11px] text-slate-500">${inst.specialty}</div>
+                            ${latestReview ? `
+                                <div class="mt-1.5 text-[11px] text-slate-600 bg-slate-100/80 px-2.5 py-1 rounded-lg inline-block">
+                                    💬 <em>"${latestReview.comment}"</em> — <strong>${latestReview.by}</strong>
+                                </div>` : ''}
+                        </td>
+                        <td class="py-4 px-4 text-center">
+                            <div class="text-sm font-extrabold text-blue-700">${inst.totalTeaching} Sesi</div>
+                            <div class="text-[10px] text-slate-400">dari ${inst.targetSessions} jadwal (${pct}%)</div>
+                        </td>
+                        <td class="py-4 px-4 text-center">
+                            ${lateRepBadge}
+                        </td>
+                        <td class="py-4 px-4 text-center">
+                            ${lateAttBadge}
+                        </td>
+                        <td class="py-4 px-4 text-center">
+                            <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-extrabold">
+                                <span>★ ${inst.rating.toFixed(1)}</span>
+                                <span class="text-[10px] font-normal text-amber-700">/ 5.0</span>
+                            </div>
+                            <div class="text-[10px] text-emerald-700 font-bold mt-1">Disiplin: ${inst.disciplineRate}%</div>
+                        </td>
+                        <td class="py-4 px-5 text-right">
+                            <button type="button" onclick="openEvaluationModal('${inst.id}')"
+                                class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 hover:border-indigo-600 text-xs font-bold transition inline-flex items-center gap-1.5">
+                                <i data-lucide="star" class="w-3.5 h-3.5"></i>
+                                Beri / Update Penilaian
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function openEvaluationModal(instructorId) {
+            const select = document.getElementById('evalInstructorSelect');
+            select.innerHTML = adminInstructorsData.map(i =>
+                `<option value="${i.id}" ${i.id === instructorId ? 'selected' : ''}>${i.name} — (${i.specialty})</option>`
+            ).join('');
+
+            document.getElementById('evalAdminAuthor').textContent = appState.adminName;
+            setStarRating(5);
+            onEvalInstructorChange();
+            document.getElementById('evaluationModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeEvaluationModal() {
+            document.getElementById('evaluationModal').classList.add('hidden');
+        }
+
+        function onEvalInstructorChange() {
+            const id = document.getElementById('evalInstructorSelect').value;
+            const inst = adminInstructorsData.find(i => i.id === id);
+            if (!inst) return;
+
+            document.getElementById('evalStatsPreview').innerHTML = `
+                <div>
+                    <span class="text-[10px] text-slate-400 block">Berapa Kali Mengajar</span>
+                    <strong class="text-sm text-blue-700">${inst.totalTeaching}x</strong>
+                </div>
+                <div>
+                    <span class="text-[10px] text-slate-400 block">Telat Laporan</span>
+                    <strong class="text-sm ${inst.lateReports === 0 ? 'text-emerald-600' : 'text-amber-600'}">${inst.lateReports}x</strong>
+                </div>
+                <div>
+                    <span class="text-[10px] text-slate-400 block">Telat Hadir</span>
+                    <strong class="text-sm ${inst.lateAttendance === 0 ? 'text-emerald-600' : 'text-rose-600'}">${inst.lateAttendance}x</strong>
+                </div>
+            `;
+
+            const historyBox = document.getElementById('evalHistoryBox');
+            if (!inst.reviews || inst.reviews.length === 0) {
+                historyBox.innerHTML = `<div class="text-[11px] text-slate-400 italic p-2 bg-slate-50 rounded-lg">Belum ada catatan evaluasi admin sebelumnya.</div>`;
+            } else {
+                historyBox.innerHTML = inst.reviews.map(r => `
+                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px]">
+                        <div class="flex items-center justify-between font-bold text-slate-800">
+                            <span>★ ${r.rating}.0 • ${r.indicators ? r.indicators.join(', ') : 'Evaluasi Umum'}</span>
+                            <span class="text-[10px] text-slate-400 font-normal">${r.by} (${r.date})</span>
+                        </div>
+                        <p class="text-slate-600 mt-0.5">${r.comment}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function setStarRating(val) {
+            currentEvalStar = val;
+            const labels = {
+                1: '1.0 / 5.0 (Perlu Pembinaan Khusus)',
+                2: '2.0 / 5.0 (Kurang Disiplin)',
+                3: '3.0 / 5.0 (Cukup Baik)',
+                4: '4.0 / 5.0 (Baik)',
+                5: '5.0 / 5.0 (Sangat Baik / Teladan)'
+            };
+            document.getElementById('selectedRatingLabel').textContent = labels[val];
+
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                const btnVal = parseInt(btn.getAttribute('data-val'), 10);
+                if (btnVal <= val) {
+                    btn.className = 'star-btn p-2 rounded-xl border border-amber-300 bg-amber-100 text-amber-600 font-bold text-base transition';
+                } else {
+                    btn.className = 'star-btn p-2 rounded-xl border border-slate-200 bg-white text-slate-300 text-base transition';
+                }
+            });
+        }
+
+        function submitInstructorEvaluation(e) {
+            e.preventDefault();
+            const id = document.getElementById('evalInstructorSelect').value;
+            const comment = document.getElementById('evalNotesInput').value;
+            const checkedIndicators = Array.from(document.querySelectorAll('.eval-check:checked')).map(cb => cb.value);
+            const inst = adminInstructorsData.find(i => i.id === id);
+            if (!inst) return;
+
+            inst.reviews.unshift({
+                by: appState.adminName,
+                date: 'Baru saja',
+                rating: currentEvalStar,
+                indicators: checkedIndicators,
+                comment: comment
+            });
+
+            // Hitung rata-rata rating baru
+            inst.rating = Number(((inst.rating + currentEvalStar) / 2).toFixed(1));
+
+            closeEvaluationModal();
+            renderPerformancePage();
+            renderAdminScheduleSection();
+            showToast(`Penilaian ★${currentEvalStar}.0 untuk ${inst.name} berhasil disimpan oleh ${appState.adminName}!`, 'success');
+        }
+
+        // =========================================================================
+        // ADMIN SWITCHER & NOTIFICATION DRAWER
+        // =========================================================================
+        function openAdminSwitcherModal() {
+            document.getElementById('adminSwitcherModal').classList.remove('hidden');
+        }
+
+        function closeAdminSwitcherModal() {
+            document.getElementById('adminSwitcherModal').classList.add('hidden');
+        }
+
+        function setActiveAdmin(name, division) {
+            appState.adminName = name;
+            appState.adminDivision = division;
+
+            if (appState.currentRole === 'admin') {
+                document.getElementById('activeUserName').textContent = name;
+                document.getElementById('activeUserRole').textContent = division;
+                document.getElementById('userAvatarBadge').textContent = name.charAt(0);
+                document.getElementById('modeIndicatorPill').textContent = `Admin Produksi (${name})`;
+            }
+
+            document.getElementById('rekapActiveAdminLabel').textContent = name;
+            document.querySelectorAll('.adminNameInline').forEach(el => el.textContent = name);
+
+            if (!document.getElementById('billingGeneratorModal').classList.contains('hidden')) {
+                document.getElementById('modalAdminSenderName').textContent = name;
+                document.getElementById('billingSenderInput').value = `${name} (${division})`;
+                regenerateBillingTemplate();
+            }
+
+            closeAdminSwitcherModal();
+            showToast(`Akun Admin aktif diubah ke ${name} (${division})`, 'info');
+        }
+
+        function renderNotifications() {
+            const container = document.getElementById('notifListContainer');
+            const badge = document.getElementById('globalNotifCount');
+
+            badge.textContent = appState.notifications.length;
+            if (appState.notifications.length === 0) {
+                badge.classList.add('hidden');
+                container.innerHTML = `<div class="p-4 text-center text-slate-400">Tidak ada notifikasi baru.</div>`;
+                return;
+            }
+
+            badge.classList.remove('hidden');
+            container.innerHTML = appState.notifications.map(n => {
+                const bg = n.type === 'warning' ? 'bg-amber-50 border-amber-200' : n.type === 'success' ? 'bg-emerald-50 border-emerald-200' : 'bg-blue-50 border-blue-200';
+                return `
+                    <div onclick="switchPage('${n.targetPage}'); toggleNotifDrawer();" class="p-3 rounded-xl border ${bg} cursor-pointer hover:opacity-90 transition space-y-1">
+                        <div class="flex items-center justify-between font-bold text-slate-900">
+                            <span>${n.title}</span>
+                            <span class="text-[10px] text-slate-500 font-normal">${n.time}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 leading-relaxed">${n.desc}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleNotifDrawer() {
+            document.getElementById('notifDrawer').classList.toggle('hidden');
+        }
+
+        function markAllNotifRead() {
+            appState.notifications = [];
+            renderNotifications();
+        }
+
+        // --- TOAST HELPER ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-900 text-white border-emerald-700',
+                warning: 'bg-amber-900 text-amber-50 border-amber-700',
+                error: 'bg-rose-900 text-white border-rose-700',
+                info: 'bg-slate-900 text-white border-slate-700'
+            };
+            toast.className = `pointer-events-auto flex items-start gap-2.5 p-3.5 rounded-xl border shadow-xl text-xs leading-relaxed fade-in ${styles[type] || styles.info}`;
+            toast.innerHTML = `<div class="flex-1 font-medium">${message}</div>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 3800);
+        }
+
+        // Close notif drawer when clicking outside
+        document.addEventListener('click', (e) => {
+            const drawer = document.getElementById('notifDrawer');
+            const bell = document.getElementById('bellBtn');
+            if (drawer && bell && !drawer.contains(e.target) && !bell.contains(e.target)) {
+                drawer.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
